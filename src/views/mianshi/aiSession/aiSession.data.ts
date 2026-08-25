@@ -2,28 +2,49 @@ import { BasicColumn, FormSchema } from '/@/components/Table';
 
 export const columns: BasicColumn[] = [
   {
-    title: '用户ID',
-    dataIndex: 'userId',
-    width: 160,
+    title: '类型',
+    dataIndex: 'scene',
+    width: 100,
   },
   {
-    title: '题目ID',
+    title: '用户',
+    dataIndex: 'username',
+    width: 140,
+  },
+  {
+    title: '用户ID',
+    dataIndex: 'userId',
+    width: 180,
+  },
+  {
+    title: '标题',
+    dataIndex: 'questionTitle',
+    width: 260,
+  },
+  {
+    title: '题目/场景ID',
     dataIndex: 'questionId',
     width: 140,
   },
   {
-    title: '题目标题',
-    dataIndex: 'questionTitle',
-    width: 280,
+    title: '开始时间',
+    dataIndex: 'createTime',
+    width: 170,
   },
   {
-    title: '创建时间',
-    dataIndex: 'createTime',
+    title: '最近提问',
+    dataIndex: 'updateTime',
     width: 170,
   },
 ];
 
 export const searchFormSchema: FormSchema[] = [
+  {
+    field: 'username',
+    label: '用户名',
+    component: 'Input',
+    colProps: { span: 6 },
+  },
   {
     field: 'userId',
     label: '用户ID',
@@ -31,8 +52,20 @@ export const searchFormSchema: FormSchema[] = [
     colProps: { span: 6 },
   },
   {
-    field: 'questionId',
-    label: '题目ID',
+    field: 'scene',
+    label: '类型',
+    component: 'Select',
+    colProps: { span: 6 },
+    componentProps: {
+      options: [
+        { label: 'AI问答', value: 'chat' },
+        { label: 'AI面试', value: 'interview' },
+      ],
+    },
+  },
+  {
+    field: 'questionTitle',
+    label: '标题',
     component: 'Input',
     colProps: { span: 6 },
   },

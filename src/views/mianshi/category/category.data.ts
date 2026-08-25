@@ -1,7 +1,9 @@
 import { h } from 'vue';
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { getFileAccessHttpUrl } from '/@/utils/common/compUtils';
-import { isUploadedIcon } from './category.api';
+import { useMessage } from '/@/hooks/web/useMessage';
+import JSwitch from '/@/components/Form/src/jeecg/components/JSwitch.vue';
+import { isUploadedIcon, saveOrUpdate } from './category.api';
 
 /** 分类类型，对齐面试鸭：技能 / 公司 / 专项 */
 export const CATEGORY_GROUPS = [
@@ -53,8 +55,25 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
-    width: 80,
-    customRender: ({ text }) => (text === 1 || text === '1' ? '启用' : '禁用'),
+    width: 90,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === 1 ? 1 : 0,
+        options: [1, 0],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, status: val }, true)
+            .then(() => {
+              record.status = val;
+              createMessage.success(val === 1 ? '已启用' : '已禁用');
+            })
+            .catch(() => {
+              createMessage.error('状态更新失败');
+            });
+        },
+      });
+    },
   },
 ];
 
@@ -126,13 +145,10 @@ export const formSchema: FormSchema[] = [
   {
     field: 'status',
     label: '状态',
-    component: 'Select',
+    component: 'JSwitch',
     defaultValue: 1,
     componentProps: {
-      options: [
-        { label: '启用', value: 1 },
-        { label: '禁用', value: 0 },
-      ],
+      options: [1, 0],
     },
   },
   {

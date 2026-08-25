@@ -10,6 +10,7 @@ enum Api {
   deleteBatch = '/mianshi/aiSession/deleteBatch',
   importExcel = '/mianshi/aiSession/importExcel',
   exportXls = '/mianshi/aiSession/exportXls',
+  messages = '/mianshi/aiSession/messages',
 }
 
 export const getExportUrl = Api.exportXls;
@@ -22,6 +23,9 @@ export const saveOrUpdate = (params, isUpdate) => {
 };
 
 export const queryById = (params) => defHttp.get({ url: Api.get, params });
+
+export const listMessages = (sessionId: string) =>
+  defHttp.get({ url: Api.messages, params: { sessionId } });
 
 export const deleteOne = (params, handleSuccess) => {
   return defHttp.delete({ url: Api.delete, data: params }, { joinParamsToUrl: true }).then(() => {

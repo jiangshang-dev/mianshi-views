@@ -25,6 +25,7 @@
       </template>
     </BasicTable>
     <EditModal @register="registerModal" @success="reload" />
+    <MessagesModal @register="registerMsgModal" />
   </div>
 </template>
 <script lang="ts" name="mianshi-aiSession" setup>
@@ -33,9 +34,11 @@
   import { list, deleteOne, batchDelete, getExportUrl, getImportUrl } from './aiSession.api';
   import { columns, searchFormSchema } from './aiSession.data';
   import EditModal from './AiSessionModal.vue';
+  import MessagesModal from './AiSessionMessagesModal.vue';
   import { useListPage } from '/@/hooks/system/useListPage';
 
   const [registerModal, { openModal }] = useModal();
+  const [registerMsgModal, { openModal: openMsgModal }] = useModal();
   const { onExportXls, onImportXls, tableContext } = useListPage({
     designScope: 'mianshi-aiSession',
     tableProps: {
@@ -43,7 +46,7 @@
       api: list,
       columns,
       formConfig: { schemas: searchFormSchema },
-      actionColumn: { width: 140 },
+      actionColumn: { width: 180 },
       showIndexColumn: true,
     },
     exportConfig: { name: 'AI会话', url: getExportUrl },
@@ -54,12 +57,17 @@
 
   function getActions(record) {
     return [
+      { label: '对话明细', onClick: handleMessages.bind(null, record) },
       { label: '编辑', onClick: handleEdit.bind(null, record) },
       {
         label: '删除',
         popConfirm: { title: '是否确认删除', confirm: handleDelete.bind(null, record) },
       },
     ];
+  }
+
+  function handleMessages(record) {
+    openMsgModal(true, { record });
   }
 
   function handleAdd() {
