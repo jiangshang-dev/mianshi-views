@@ -1,0 +1,130 @@
+import { h } from 'vue';
+import { BasicColumn, FormSchema } from '/@/components/Table';
+import { dateUtil } from '/@/utils/dateUtil';
+import { render } from '/@/utils/common/renderUtils';
+import { useMessage } from '/@/hooks/web/useMessage';
+import JSwitch from '/@/components/Form/src/jeecg/components/JSwitch.vue';
+import { saveOrUpdate } from './appUser.api';
+
+const STATUS_ON = 1;
+const STATUS_OFF = 0;
+
+export const columns: BasicColumn[] = [
+  {
+    title: '头像',
+    dataIndex: 'avatar',
+    width: 80,
+    align: 'center',
+    customRender: ({ text }) => render.renderImage({ text }),
+  },
+  {
+    title: '用户名',
+    dataIndex: 'username',
+    width: 180,
+  },
+  {
+    title: '昵称',
+    dataIndex: 'nickname',
+    width: 140,
+  },
+  {
+    title: '手机号',
+    dataIndex: 'phone',
+    width: 120,
+  },
+  {
+    title: '状态',
+    dataIndex: 'status',
+    width: 90,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === STATUS_ON ? STATUS_ON : STATUS_OFF,
+        options: [STATUS_ON, STATUS_OFF],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, status: val }, true)
+            .then(() => {
+              record.status = val;
+              createMessage.success(val === STATUS_ON ? '已启用' : '已禁用');
+            })
+            .catch(() => {
+              createMessage.error('状态更新失败');
+            });
+        },
+      });
+    },
+  },
+  {
+    title: '创建时间',
+    dataIndex: 'createTime',
+    width: 170,
+    customRender: ({ text }) => (text ? dateUtil(Number(text)).format('YYYY-MM-DD HH:mm:ss') : ''),
+  },
+];
+
+export const searchFormSchema: FormSchema[] = [
+  {
+    field: 'username',
+    label: '用户名',
+    component: 'Input',
+    colProps: { span: 6 },
+  },
+  {
+    field: 'nickname',
+    label: '昵称',
+    component: 'Input',
+    colProps: { span: 6 },
+  },
+  {
+    field: 'phone',
+    label: '手机号',
+    component: 'Input',
+    colProps: { span: 6 },
+  },
+];
+
+export const formSchema: FormSchema[] = [
+  {
+    label: '主键',
+    field: 'id',
+    component: 'Input',
+    show: false,
+  },
+  {
+    field: 'username',
+    label: '用户名',
+    component: 'Input',
+    required: true,
+  },
+  {
+    field: 'nickname',
+    label: '昵称',
+    component: 'Input',
+  },
+  {
+    field: 'avatar',
+    label: '头像',
+    component: 'JImageUpload',
+    componentProps: {
+      fileMax: 1,
+      text: '上传头像',
+      listType: 'picture-card',
+      bizPath: 'mianshi/avatar',
+    },
+  },
+  {
+    field: 'phone',
+    label: '手机号',
+    component: 'Input',
+  },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'JSwitch',
+    defaultValue: STATUS_ON,
+    componentProps: {
+      options: [STATUS_ON, STATUS_OFF],
+    },
+  },
+];
