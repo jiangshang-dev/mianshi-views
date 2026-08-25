@@ -7,14 +7,9 @@ export const columns: BasicColumn[] = [
     width: 100,
   },
   {
-    title: '用户',
+    title: '昵称',
     dataIndex: 'username',
-    width: 140,
-  },
-  {
-    title: '用户ID',
-    dataIndex: 'userId',
-    width: 180,
+    width: 160,
   },
   {
     title: '标题',
@@ -22,9 +17,15 @@ export const columns: BasicColumn[] = [
     width: 260,
   },
   {
-    title: '题目/场景ID',
+    title: '题目/场景',
     dataIndex: 'questionId',
-    width: 140,
+    width: 200,
+    customRender: ({ text, record }) => {
+      if (text === 'interview') {
+        return '模拟面试';
+      }
+      return record.questionTitle || 'AI问答';
+    },
   },
   {
     title: '开始时间',
@@ -41,13 +42,7 @@ export const columns: BasicColumn[] = [
 export const searchFormSchema: FormSchema[] = [
   {
     field: 'username',
-    label: '用户名',
-    component: 'Input',
-    colProps: { span: 6 },
-  },
-  {
-    field: 'userId',
-    label: '用户ID',
+    label: '昵称',
     component: 'Input',
     colProps: { span: 6 },
   },
