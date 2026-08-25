@@ -3,14 +3,14 @@
     <AppLocalePicker class="absolute top-4 right-4 enter-x xl:text-gray-600" :showText="false" />
     <AppDarkModeToggle class="absolute top-3 right-7 enter-x" />
     <div class="aui-logo" v-if="!getIsMobile">
-      <div class="fondia-top-logo">
-        <span class="fondia-top-icon">🍳</span>
-        <span class="fondia-top-name">AI智能云文档运营管理平台</span>
+      <div class="offer-top-logo">
+        <span class="offer-top-mark">码</span>
+        <span class="offer-top-name">码上 Offer</span>
       </div>
     </div>
-    <div v-else class="aui-phone-logo fondia-phone-logo">
-      <span>🍳</span>
-      <span class="fondia-top-name-sm">AI智能云文档运营管理</span>
+    <div v-else class="aui-phone-logo offer-phone-logo">
+      <span class="offer-top-mark sm">码</span>
+      <span class="offer-top-name-sm">码上 Offer</span>
     </div>
     <div v-show="type === 'login'">
       <div class="aui-content">
@@ -631,24 +631,42 @@
     border: none !important;
     box-shadow: 0 4px 12px rgba(255, 106, 26, 0.3);
   }
-  .fondia-top-logo {
+  .offer-top-logo {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #333;
+    color: #1f2937;
     font-size: 18px;
     font-weight: 600;
   }
-  .fondia-top-icon {
-    font-size: 28px;
+  .offer-top-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #ff6a1a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &.sm {
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+    }
   }
-  .fondia-phone-logo {
+  .offer-phone-logo {
     position: absolute;
     margin-left: 10px;
-    top: 2px;
+    top: 8px;
     z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  .fondia-top-name-sm {
+  .offer-top-name-sm {
     font-size: 16px;
     font-weight: 600;
     color: #ff6a1a;

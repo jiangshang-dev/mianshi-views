@@ -4,12 +4,12 @@
     <AppDarkModeToggle class="login-dark-toggle" v-if="!sessionTimeout" />
 
     <div class="login-layout">
-      <!-- 左侧品牌区：饭典食谱风格 -->
+      <!-- 左侧品牌区 -->
       <div class="login-brand">
         <div class="brand-content enter-x">
           <div class="brand-logo">
-            <span class="brand-icon">🍳</span>
-            <span class="brand-text">AI智能云文档运营管理</span>
+            <span class="brand-mark">码</span>
+            <span class="brand-text">码上 Offer</span>
           </div>
           <h1 class="brand-title">{{ t('sys.login.signInTitle') }}</h1>
           <p class="brand-desc">{{ t('sys.login.signInDesc') }}</p>
@@ -17,9 +17,9 @@
             <span v-for="tag in brandTags" :key="tag" class="brand-tag">{{ tag }}</span>
           </div>
           <div class="brand-visual" aria-hidden="true">
-            <div class="visual-card card-1">🥗 菜谱管理</div>
-            <div class="visual-card card-2">👨‍🍳 用户运营</div>
-            <div class="visual-card card-3">📊 数据看板</div>
+            <div class="visual-card card-1">题目管理</div>
+            <div class="visual-card card-2">分类 · 技能 / 公司</div>
+            <div class="visual-card card-3">模拟面试</div>
           </div>
         </div>
       </div>
@@ -29,7 +29,7 @@
         <div class="login-form-card enter-x">
           <div class="form-header">
             <div class="form-header-mobile">
-              <span class="brand-icon-sm">🍳</span>
+              <span class="brand-mark-sm">码</span>
               <span class="form-header-title">{{ title }}</span>
             </div>
           </div>
@@ -68,8 +68,8 @@
   const { t } = useI18n();
   const localeStore = useLocaleStore();
   const showLocale = localeStore.getShowPicker;
-  const title = computed(() => globSetting?.title ?? 'AI智能云文档运营管理平台');
-  const brandTags = ['精选菜谱', '社区互动', '智能运营'];
+  const title = computed(() => globSetting?.title ?? '码上 Offer 运营管理平台');
+  const brandTags = ['题库运营', '模拟面试', '学习数据'];
   const { handleBackLogin } = useLoginState();
   handleBackLogin();
 </script>
@@ -186,15 +186,23 @@
       margin-bottom: 32px;
     }
 
-    .brand-icon {
-      font-size: 40px;
-      line-height: 1;
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .brand-text {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 0.5px;
     }
 
     .brand-title {
@@ -302,8 +310,17 @@
       }
     }
 
-    .brand-icon-sm {
-      font-size: 28px;
+    .brand-mark-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: @fondia-orange;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .form-header-title {

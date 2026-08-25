@@ -13,12 +13,12 @@
 <script lang="ts" setup>
   import { Card } from 'ant-design-vue';
   import { useRouter } from 'vue-router';
-  import { fondiaNavItems } from './fondiaData';
+  import { offerNavItems } from './offerData';
   import { Icon } from '/@/components/Icon';
 
   const router = useRouter();
   const CardGrid = Card.Grid;
-  const navItems = fondiaNavItems;
+  const navItems = offerNavItems;
 
   function go(route: string) {
     if (route) router.push(route);

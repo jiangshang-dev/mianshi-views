@@ -1,6 +1,6 @@
 <template>
-  <IndexFondia></IndexFondia>
+  <IndexOffer></IndexOffer>
 </template>
 <script lang="ts" setup>
-  import IndexFondia from './homePage/IndexFondia.vue';
+  import IndexOffer from './homePage/IndexOffer.vue';
 </script>

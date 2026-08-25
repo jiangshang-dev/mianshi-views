@@ -5,7 +5,7 @@
       <div class="app-loading-dots">
         <span class="dot dot-spin"><i></i><i></i><i></i><i></i></span>
       </div>
-      <div class="app-loading-title">AI智能云文档运营管理平台</div>
+      <div class="app-loading-title">码上 Offer 运营管理平台</div>
     </div>
   </div>
 </template>

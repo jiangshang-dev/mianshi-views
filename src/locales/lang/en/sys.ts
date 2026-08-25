@@ -69,8 +69,8 @@ export default {
     signUpFormTitle: 'Sign up',
     forgetFormTitle: 'Reset password',
 
-    signInTitle: 'Fondia · Admin',
-    signInDesc: 'Manage recipes, users and operations for the Fondia cooking community.',
+    signInTitle: 'Code Offer Admin',
+    signInDesc: 'Manage question banks, study data, and AI mock interviews.',
     policy: 'I agree to the xxx Privacy Policy',
     scanSign: `scanning the code to complete the login`,
 

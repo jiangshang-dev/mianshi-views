@@ -67,8 +67,8 @@ export default {
     signUpFormTitle: '注册',
     forgetFormTitle: '重置密码',
 
-    signInTitle: 'AI智能云文档运营管理',
-    signInDesc: 'AI智能云文档实现私有化部署管理自己的文档',
+    signInTitle: '面试刷题运营后台',
+    signInDesc: '管理题库、分类、学习数据与 AI 模拟面试。',
     policy: '我同意敲敲云隐私政策',
     scanSign: `扫码后，即可完成登录`,
     scanSuccess: `扫码成功，登录中`,

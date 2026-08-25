@@ -4,7 +4,7 @@
       {{ getFormTitle }}
     </h2>
     <p v-if="getLoginState === LoginStateEnum.LOGIN" class="mb-4 text-sm text-center xl:text-left text-[#999] enter-x">
-      欢迎登录AI智能云文档运营管理后台
+      欢迎登录码上 Offer 运营后台
     </p>
   </div>
 </template>

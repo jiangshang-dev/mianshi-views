@@ -18,10 +18,10 @@
         <Card class="!my-4 enter-y" :loading="loading">
           <img class="xl:h-50 h-30 mx-auto" src="../../../assets/svg/illustration.svg" />
         </Card>
-        <FondiaTrendChart
+        <OfferTrendChart
           :loading="loading"
-          :member-trend="memberTrend"
           :user-trend="userTrend"
+          :study-trend="studyTrend"
           class="enter-y"
         />
       </div>
@@ -36,37 +36,37 @@
   import TodoCard from './components/TodoCard.vue';
   import QuickNav from './components/QuickNav.vue';
   import DynamicInfo from './components/DynamicInfo.vue';
-  import FondiaTrendChart from './components/FondiaTrendChart.vue';
+  import OfferTrendChart from './components/OfferTrendChart.vue';
   import {
-    getFdMemberOrderTrend,
-    getFdUserTrend,
-    getFdWorkbench,
-    type FdTrendPoint,
-    type FdWorkbench,
-  } from '../fondiaDashboard.api';
+    getCoStudyTrend,
+    getCoUserTrend,
+    getCoWorkbench,
+    type CoTrendPoint,
+    type CoWorkbench,
+  } from '../mianshiDashboard.api';
 
   const loading = ref(true);
-  const workbench = ref<FdWorkbench | null>(null);
-  const memberTrend = ref<FdTrendPoint[]>([]);
-  const userTrend = ref<FdTrendPoint[]>([]);
+  const workbench = ref<CoWorkbench | null>(null);
+  const userTrend = ref<CoTrendPoint[]>([]);
+  const studyTrend = ref<CoTrendPoint[]>([]);
 
   const headerStats = computed(() => ({
     todoTotal: workbench.value?.todoTotal ?? 0,
-    moduleCount: workbench.value?.moduleCount ?? 0,
+    todayActive: workbench.value?.todayActive ?? 0,
     totalUsers: workbench.value?.totalUsers ?? 0,
   }));
 
   async function loadData() {
     loading.value = true;
     try {
-      const [wb, member, user] = await Promise.all([
-        getFdWorkbench(),
-        getFdMemberOrderTrend(7),
-        getFdUserTrend(7),
+      const [wb, user, study] = await Promise.all([
+        getCoWorkbench(),
+        getCoUserTrend(7),
+        getCoStudyTrend(7),
       ]);
       workbench.value = wb;
-      memberTrend.value = member || [];
       userTrend.value = user || [];
+      studyTrend.value = study || [];
     } finally {
       loading.value = false;
     }

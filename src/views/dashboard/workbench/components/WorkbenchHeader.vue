@@ -3,7 +3,7 @@
     <Avatar :src="userinfo.avatar || headerImg" :size="72" class="!mx-auto !block" />
     <div class="md:ml-6 flex flex-col justify-center md:mt-0 mt-2">
       <h1 class="md:text-lg text-md">{{ greeting }}, {{ userinfo.realname || '管理员' }}，开始您一天的工作吧！</h1>
-      <span class="text-secondary">AI智能云文档运营管理 · 数据实时同步</span>
+      <span class="text-secondary">码上 Offer 运营 · 数据实时同步</span>
     </div>
     <div class="flex flex-1 justify-end md:mt-0 mt-4">
       <div class="flex flex-col justify-center text-right">
@@ -11,8 +11,8 @@
         <span class="text-2xl">{{ stats.todoTotal ?? 0 }}</span>
       </div>
       <div class="flex flex-col justify-center text-right md:mx-16 mx-12">
-        <span class="text-secondary">运营模块</span>
-        <span class="text-2xl">{{ stats.moduleCount ?? 0 }}</span>
+        <span class="text-secondary">今日活跃</span>
+        <span class="text-2xl">{{ stats.todayActive ?? 0 }}</span>
       </div>
       <div class="flex flex-col justify-center text-right md:mr-10 mr-4">
         <span class="text-secondary">App用户</span>
@@ -30,7 +30,7 @@
 
   defineProps({
     stats: {
-      type: Object as PropType<{ todoTotal?: number; moduleCount?: number; totalUsers?: number }>,
+      type: Object as PropType<{ todoTotal?: number; todayActive?: number; totalUsers?: number }>,
       default: () => ({}),
     },
   });

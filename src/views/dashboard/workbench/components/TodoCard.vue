@@ -3,7 +3,7 @@
     <template #extra>
       <a-button type="link" size="small" @click="$router.push('/dashboard/analysis')">运营首页</a-button>
     </template>
-    <a-empty v-if="!items.length && !loading" description="暂无待办，一切正常 🎉" />
+    <a-empty v-if="!items.length && !loading" description="暂无待办，一切正常" />
     <template v-for="item in items" :key="item.title">
       <CardGrid class="!md:w-1/2 !w-full cursor-pointer" @click="go(item.route)">
         <span class="flex items-center">
@@ -25,12 +25,12 @@
   import { useRouter } from 'vue-router';
   import type { PropType } from 'vue';
   import { Icon } from '/@/components/Icon';
-  import type { FdTodoItem } from '../../fondiaDashboard.api';
+  import type { CoTodoItem } from '../../mianshiDashboard.api';
 
   defineProps({
     loading: Boolean,
     items: {
-      type: Array as PropType<FdTodoItem[]>,
+      type: Array as PropType<CoTodoItem[]>,
       default: () => [],
     },
   });

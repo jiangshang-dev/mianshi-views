@@ -35,6 +35,19 @@ export const listAllCategories = (params?: Record<string, any>) => {
   });
 };
 
+/** 按类型拉取分类，级联第二级只用分类名 */
+export const listCategoriesByGroup = (params?: Record<string, any>) => {
+  if (!params?.groupName) {
+    return Promise.resolve([]);
+  }
+  return defHttp.get({ url: Api.listAll, params }).then((list: any[]) => {
+    return (list || []).map((item) => ({
+      ...item,
+      label: item.name,
+    }));
+  });
+};
+
 export const saveOrUpdate = (params, isUpdate) => {
   return defHttp.post({ url: isUpdate ? Api.edit : Api.save, params });
 };

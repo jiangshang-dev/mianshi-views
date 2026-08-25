@@ -1,5 +1,6 @@
 import { BasicColumn, FormSchema } from '/@/components/Table';
-import { listAllCategories } from '../category/category.api';
+import { CATEGORY_GROUPS } from '../category/category.data';
+import { listCategoriesByGroup } from '../category/category.api';
 
 const DIFFICULTY_OPTIONS = [
   { label: '初级', value: '初级' },
@@ -45,9 +46,14 @@ export const columns: BasicColumn[] = [
     width: 280,
   },
   {
+    title: '类型',
+    dataIndex: 'categoryGroup',
+    width: 90,
+  },
+  {
     title: '分类',
     dataIndex: 'categoryName',
-    width: 140,
+    width: 120,
   },
   {
     title: '难度',
@@ -81,15 +87,37 @@ export const searchFormSchema: FormSchema[] = [
     colProps: { span: 6 },
   },
   {
+    field: 'categoryGroup',
+    label: '类型',
+    component: 'Select',
+    colProps: { span: 6 },
+    componentProps: ({ formModel }) => {
+      return {
+        options: CATEGORY_GROUPS,
+        allowClear: true,
+        placeholder: '技能 / 公司 / 专项',
+        onChange: () => {
+          formModel.categoryId = undefined;
+        },
+      };
+    },
+  },
+  {
     field: 'categoryId',
     label: '分类',
     component: 'ApiSelect',
     colProps: { span: 6 },
-    componentProps: {
-      api: listAllCategories,
-      labelField: 'label',
-      valueField: 'id',
-      immediate: true,
+    componentProps: ({ formModel }) => {
+      return {
+        api: listCategoriesByGroup,
+        params: { groupName: formModel.categoryGroup },
+        labelField: 'label',
+        valueField: 'id',
+        immediate: true,
+        allowClear: true,
+        placeholder: formModel.categoryGroup ? '请选择分类' : '请先选择类型',
+        disabled: !formModel.categoryGroup,
+      };
     },
   },
   {
@@ -119,18 +147,39 @@ export const formSchema: FormSchema[] = [
     required: true,
   },
   {
+    field: 'categoryGroup',
+    label: '类型',
+    component: 'Select',
+    required: true,
+    defaultValue: '技能',
+    helpMessage: '先选类型，再选该类型下的分类',
+    componentProps: ({ formModel }) => {
+      return {
+        options: CATEGORY_GROUPS,
+        placeholder: '技能 / 公司 / 专项',
+        onChange: () => {
+          formModel.categoryId = undefined;
+          formModel.categoryName = '';
+        },
+      };
+    },
+  },
+  {
     field: 'categoryId',
     label: '分类',
     component: 'ApiSelect',
     required: true,
     componentProps: ({ formModel }) => {
       return {
-        api: listAllCategories,
+        api: listCategoriesByGroup,
+        params: { groupName: formModel.categoryGroup },
         labelField: 'label',
         valueField: 'id',
         immediate: true,
+        placeholder: formModel.categoryGroup ? '请选择分类' : '请先选择类型',
+        disabled: !formModel.categoryGroup,
         onChange: (_val, option) => {
-          formModel.categoryName = option?.name || '';
+          formModel.categoryName = option?.name || option?.label || '';
         },
       };
     },

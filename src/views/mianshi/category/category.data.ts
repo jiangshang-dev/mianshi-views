@@ -1,7 +1,7 @@
 import { h } from 'vue';
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { getFileAccessHttpUrl } from '/@/utils/common/compUtils';
-import { isUploadedIcon, listAllCategories } from './category.api';
+import { isUploadedIcon } from './category.api';
 
 /** 分类类型，对齐面试鸭：技能 / 公司 / 专项 */
 export const CATEGORY_GROUPS = [
@@ -34,11 +34,6 @@ export const columns: BasicColumn[] = [
       }
       return text || '📘';
     },
-  },
-  {
-    title: '父分类',
-    dataIndex: 'parentId',
-    width: 140,
   },
   {
     title: '类型',
@@ -81,19 +76,6 @@ export const searchFormSchema: FormSchema[] = [
       placeholder: '技能 / 公司 / 专项',
     },
   },
-  {
-    field: 'parentId',
-    label: '父分类',
-    component: 'ApiSelect',
-    colProps: { span: 6 },
-    componentProps: {
-      api: listAllCategories,
-      labelField: 'label',
-      valueField: 'id',
-      immediate: true,
-      allowClear: true,
-    },
-  },
 ];
 
 export const formSchema: FormSchema[] = [
@@ -129,30 +111,8 @@ export const formSchema: FormSchema[] = [
     defaultValue: '技能',
     required: true,
     helpMessage: '技能、公司、专项分开管理，App 按这个分区展示',
-    componentProps: ({ formModel }) => {
-      return {
-        options: CATEGORY_GROUPS,
-        onChange: () => {
-          formModel.parentId = undefined;
-        },
-      };
-    },
-  },
-  {
-    field: 'parentId',
-    label: '父分类',
-    component: 'ApiSelect',
-    helpMessage: '一级分类不选；子分类只选同一类型下的上级，如 Java 集合的父分类选 Java',
-    componentProps: ({ formModel }) => {
-      return {
-        api: listAllCategories,
-        params: { groupName: formModel.groupName },
-        labelField: 'label',
-        valueField: 'id',
-        immediate: true,
-        alwaysLoad: true,
-        allowClear: true,
-      };
+    componentProps: {
+      options: CATEGORY_GROUPS,
     },
   },
   {

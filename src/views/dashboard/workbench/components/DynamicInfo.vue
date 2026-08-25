@@ -23,12 +23,12 @@
   import { Card, List } from 'ant-design-vue';
   import type { PropType } from 'vue';
   import { Icon } from '/@/components/Icon';
-  import type { FdActivityItem } from '../../fondiaDashboard.api';
+  import type { CoActivityItem } from '../../mianshiDashboard.api';
 
   const props = defineProps({
     loading: Boolean,
     items: {
-      type: Array as PropType<FdActivityItem[]>,
+      type: Array as PropType<CoActivityItem[]>,
       default: () => [],
     },
   });
