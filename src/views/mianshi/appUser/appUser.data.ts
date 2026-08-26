@@ -9,6 +9,20 @@ import { saveOrUpdate } from './appUser.api';
 const STATUS_ON = 1;
 const STATUS_OFF = 0;
 
+const CLIENT_SOURCE_OPTIONS = [
+  { label: '鸿蒙', value: 'harmony' },
+  { label: 'iOS', value: 'ios' },
+  { label: 'Android', value: 'android' },
+];
+
+function sourceLabel(text: string) {
+  if (!text) {
+    return '-';
+  }
+  const hit = CLIENT_SOURCE_OPTIONS.find((item) => item.value === text);
+  return hit ? hit.label : text;
+}
+
 export const columns: BasicColumn[] = [
   {
     title: '头像',
@@ -31,6 +45,20 @@ export const columns: BasicColumn[] = [
     title: '手机号',
     dataIndex: 'phone',
     width: 120,
+  },
+  {
+    title: '注册来源',
+    dataIndex: 'registerSource',
+    width: 100,
+    align: 'center',
+    customRender: ({ text }) => sourceLabel(text),
+  },
+  {
+    title: '最近登录端',
+    dataIndex: 'clientSource',
+    width: 110,
+    align: 'center',
+    customRender: ({ text }) => sourceLabel(text),
   },
   {
     title: '状态',
@@ -82,6 +110,28 @@ export const searchFormSchema: FormSchema[] = [
     component: 'Input',
     colProps: { span: 6 },
   },
+  {
+    field: 'registerSource',
+    label: '注册来源',
+    component: 'Select',
+    colProps: { span: 6 },
+    componentProps: {
+      options: CLIENT_SOURCE_OPTIONS,
+      allowClear: true,
+      placeholder: '鸿蒙 / iOS',
+    },
+  },
+  {
+    field: 'clientSource',
+    label: '最近登录端',
+    component: 'Select',
+    colProps: { span: 6 },
+    componentProps: {
+      options: CLIENT_SOURCE_OPTIONS,
+      allowClear: true,
+      placeholder: '鸿蒙 / iOS',
+    },
+  },
 ];
 
 export const formSchema: FormSchema[] = [
@@ -117,6 +167,26 @@ export const formSchema: FormSchema[] = [
     field: 'phone',
     label: '手机号',
     component: 'Input',
+  },
+  {
+    field: 'registerSource',
+    label: '注册来源',
+    component: 'Select',
+    componentProps: {
+      options: CLIENT_SOURCE_OPTIONS,
+      allowClear: true,
+      placeholder: '鸿蒙 / iOS',
+    },
+  },
+  {
+    field: 'clientSource',
+    label: '最近登录端',
+    component: 'Select',
+    componentProps: {
+      options: CLIENT_SOURCE_OPTIONS,
+      allowClear: true,
+      placeholder: '鸿蒙 / iOS',
+    },
   },
   {
     field: 'status',
