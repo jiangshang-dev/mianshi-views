@@ -4,13 +4,15 @@ import { getFileAccessHttpUrl } from '/@/utils/common/compUtils';
 import { useMessage } from '/@/hooks/web/useMessage';
 import JSwitch from '/@/components/Form/src/jeecg/components/JSwitch.vue';
 import { isUploadedIcon, saveOrUpdate } from './category.api';
+import { listAllGroups } from '../categoryGroup/categoryGroup.api';
 
-/** 分类类型，对齐面试鸭：技能 / 公司 / 专项 */
-export const CATEGORY_GROUPS = [
-  { label: '技能', value: '技能' },
-  { label: '公司', value: '公司' },
-  { label: '专项', value: '专项' },
-];
+const groupSelectProps = {
+  api: listAllGroups,
+  labelField: 'label',
+  valueField: 'value',
+  immediate: true,
+  placeholder: '从「分类分区」读取，新增分区后这里自动出现',
+};
 
 export const columns: BasicColumn[] = [
   {
@@ -87,13 +89,9 @@ export const searchFormSchema: FormSchema[] = [
   {
     field: 'groupName',
     label: '类型',
-    component: 'Select',
+    component: 'ApiSelect',
     colProps: { span: 6 },
-    componentProps: {
-      options: CATEGORY_GROUPS,
-      allowClear: true,
-      placeholder: '技能 / 公司 / 专项',
-    },
+    componentProps: groupSelectProps,
   },
 ];
 
@@ -126,13 +124,11 @@ export const formSchema: FormSchema[] = [
   {
     field: 'groupName',
     label: '类型',
-    component: 'Select',
+    component: 'ApiSelect',
     defaultValue: '技能',
     required: true,
-    helpMessage: '技能、公司、专项分开管理，App 按这个分区展示',
-    componentProps: {
-      options: CATEGORY_GROUPS,
-    },
+    helpMessage: '对应「分类分区」。新分区在分区管理里加，这里不用改代码',
+    componentProps: groupSelectProps,
   },
   {
     field: 'orderNum',

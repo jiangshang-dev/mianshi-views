@@ -84,6 +84,39 @@ export const columns: BasicColumn[] = [
     },
   },
   {
+    title: 'AI开关',
+    dataIndex: 'aiEnabled',
+    width: 90,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === STATUS_OFF ? STATUS_OFF : STATUS_ON,
+        options: [STATUS_ON, STATUS_OFF],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, aiEnabled: val }, true)
+            .then(() => {
+              record.aiEnabled = val;
+              if (val === STATUS_ON) {
+                record.aiViolateCount = 0;
+              }
+              createMessage.success(val === STATUS_ON ? '已开启 AI' : '已关闭 AI');
+            })
+            .catch(() => {
+              createMessage.error('AI开关更新失败');
+            });
+        },
+      });
+    },
+  },
+  {
+    title: 'AI违规',
+    dataIndex: 'aiViolateCount',
+    width: 90,
+    align: 'center',
+    customRender: ({ text }) => (text == null || text === '' ? 0 : text),
+  },
+  {
     title: '创建时间',
     dataIndex: 'createTime',
     width: 170,
@@ -196,5 +229,21 @@ export const formSchema: FormSchema[] = [
     componentProps: {
       options: [STATUS_ON, STATUS_OFF],
     },
+  },
+  {
+    field: 'aiEnabled',
+    label: 'AI开关',
+    component: 'JSwitch',
+    defaultValue: STATUS_ON,
+    componentProps: {
+      options: [STATUS_ON, STATUS_OFF],
+    },
+  },
+  {
+    field: 'aiViolateCount',
+    label: 'AI违规次数',
+    component: 'InputNumber',
+    dynamicDisabled: true,
+    ifShow: ({ values }) => !!values.id,
   },
 ];

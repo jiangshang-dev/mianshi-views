@@ -1,6 +1,10 @@
+import { h } from 'vue';
 import { BasicColumn, FormSchema } from '/@/components/Table';
-import { CATEGORY_GROUPS } from '../category/category.data';
+import { useMessage } from '/@/hooks/web/useMessage';
+import JSwitch from '/@/components/Form/src/jeecg/components/JSwitch.vue';
 import { listCategoriesByGroup } from '../category/category.api';
+import { listAllGroups } from '../categoryGroup/categoryGroup.api';
+import { saveOrUpdate } from './question.api';
 
 const DIFFICULTY_OPTIONS = [
   { label: '初级', value: '初级' },
@@ -74,8 +78,25 @@ export const columns: BasicColumn[] = [
   {
     title: '状态',
     dataIndex: 'status',
-    width: 70,
-    customRender: ({ text }) => (text === 1 || text === '1' ? '启用' : '禁用'),
+    width: 90,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === 1 ? 1 : 0,
+        options: [1, 0],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, status: val }, true)
+            .then(() => {
+              record.status = val;
+              createMessage.success(val === 1 ? '已启用' : '已禁用');
+            })
+            .catch(() => {
+              createMessage.error('状态更新失败');
+            });
+        },
+      });
+    },
   },
 ];
 
@@ -89,13 +110,16 @@ export const searchFormSchema: FormSchema[] = [
   {
     field: 'categoryGroup',
     label: '类型',
-    component: 'Select',
+    component: 'ApiSelect',
     colProps: { span: 6 },
     componentProps: ({ formModel }) => {
       return {
-        options: CATEGORY_GROUPS,
+        api: listAllGroups,
+        labelField: 'label',
+        valueField: 'value',
+        immediate: true,
         allowClear: true,
-        placeholder: '技能 / 公司 / 专项',
+        placeholder: '请选择分区',
         onChange: () => {
           formModel.categoryId = undefined;
         },
@@ -149,14 +173,17 @@ export const formSchema: FormSchema[] = [
   {
     field: 'categoryGroup',
     label: '类型',
-    component: 'Select',
+    component: 'ApiSelect',
     required: true,
     defaultValue: '技能',
-    helpMessage: '先选类型，再选该类型下的分类',
+    helpMessage: '先选分区，再选该分区下的分类。分区在「分类分区」里维护',
     componentProps: ({ formModel }) => {
       return {
-        options: CATEGORY_GROUPS,
-        placeholder: '技能 / 公司 / 专项',
+        api: listAllGroups,
+        labelField: 'label',
+        valueField: 'value',
+        immediate: true,
+        placeholder: '请选择分区',
         onChange: () => {
           formModel.categoryId = undefined;
           formModel.categoryName = '';
@@ -261,13 +288,10 @@ export const formSchema: FormSchema[] = [
   {
     field: 'status',
     label: '状态',
-    component: 'Select',
+    component: 'JSwitch',
     defaultValue: 1,
     componentProps: {
-      options: [
-        { label: '启用', value: 1 },
-        { label: '禁用', value: 0 },
-      ],
+      options: [1, 0],
     },
   },
 ];

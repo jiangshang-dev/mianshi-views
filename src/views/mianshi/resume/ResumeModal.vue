@@ -1,5 +1,15 @@
 <template>
-  <BasicModal v-bind="$attrs" @register="registerModal" :title="getTitle" @ok="handleSubmit" :width="800">
+  <BasicModal
+    v-bind="$attrs"
+    @register="registerModal"
+    :title="getTitle"
+    :showOkBtn="!isDetail"
+    :okText="isDetail ? undefined : '确定'"
+    cancelText="关闭"
+    :width="800"
+    destroyOnClose
+    @ok="handleSubmit"
+  >
     <BasicForm @register="registerForm" />
   </BasicModal>
 </template>
@@ -12,6 +22,7 @@
 
   const emit = defineEmits(['success', 'register']);
   const isUpdate = ref(true);
+  const isDetail = ref(true);
   const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
     schemas: formSchema,
     showActionButtonGroup: false,
@@ -19,16 +30,36 @@
   });
   const [registerModal, { setModalProps, closeModal }] = useModalInner(async (data) => {
     await resetFields();
-    setModalProps({ confirmLoading: false });
+    isDetail.value = data?.isDetail !== false;
     isUpdate.value = !!data?.isUpdate;
-    if (unref(isUpdate)) {
-      const record = await queryById({ id: data.record.id });
-      await setFieldsValue({ ...record });
+    setModalProps({ confirmLoading: false, showOkBtn: !unref(isDetail) });
+    if (unref(isUpdate) || unref(isDetail)) {
+      const row = data?.record || {};
+      const record = await queryById({ id: row.id });
+      const fileUrl = record.fileUrl || row.fileUrl;
+      const fileName = record.fileName || row.fileName;
+      await setFieldsValue({
+        ...row,
+        ...record,
+        username: record.username || row.username,
+        fileUrl: fileUrl
+          ? [{ fileName: fileName || fileUrl.substring(fileUrl.lastIndexOf('/') + 1), filePath: fileUrl }]
+          : [],
+      });
     }
   });
-  const getTitle = computed(() => (!unref(isUpdate) ? '新增简历管理' : '编辑简历管理'));
+  const getTitle = computed(() => {
+    if (unref(isDetail)) {
+      return '简历详情';
+    }
+    return unref(isUpdate) ? '编辑简历管理' : '新增简历管理';
+  });
 
   async function handleSubmit() {
+    if (unref(isDetail)) {
+      closeModal();
+      return;
+    }
     try {
       const values = await validate();
       setModalProps({ confirmLoading: true });
