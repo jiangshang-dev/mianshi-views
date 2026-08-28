@@ -83,6 +83,8 @@ export const getCoWeakTopics = (limit = 7) =>
 
 export interface CoAppFeature {
   commentEnabled: boolean;
+  questionAiEnabled: boolean;
+  interviewAiEnabled: boolean;
 }
 
 export const getCoAppFeature = () => defHttp.get<CoAppFeature>({ url: Api.appFeature });

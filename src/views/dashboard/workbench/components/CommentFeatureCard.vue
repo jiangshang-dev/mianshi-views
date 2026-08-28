@@ -1,16 +1,42 @@
 <template>
-  <Card title="评论区开关" v-bind="$attrs">
+  <Card title="App 功能开关" v-bind="$attrs">
     <div class="flex items-center justify-between">
       <div class="pr-4">
         <div class="text-lg">App 评论区</div>
-        <div class="text-secondary mt-1">打开后题目详情显示评论；关闭则整块隐藏，用户看不到评论区</div>
+        <div class="text-secondary mt-1">打开后题目详情显示评论；关闭则整块隐藏</div>
       </div>
       <a-switch
-        :checked="enabled"
+        :checked="commentEnabled"
         :loading="saving"
         checked-children="开"
         un-checked-children="关"
-        @change="onChange"
+        @change="(v) => onChange('comment', !!v)"
+      />
+    </div>
+    <div class="flex items-center justify-between !mt-4 pt-4" style="border-top: 1px solid #f0f0f0">
+      <div class="pr-4">
+        <div class="text-lg">题目详情 AI</div>
+        <div class="text-secondary mt-1">打开后显示快捷提问和右下角 AI 按钮；关闭则隐藏</div>
+      </div>
+      <a-switch
+        :checked="questionAiEnabled"
+        :loading="saving"
+        checked-children="开"
+        un-checked-children="关"
+        @change="(v) => onChange('questionAi', !!v)"
+      />
+    </div>
+    <div class="flex items-center justify-between !mt-4 pt-4" style="border-top: 1px solid #f0f0f0">
+      <div class="pr-4">
+        <div class="text-lg">底部 AI 面试</div>
+        <div class="text-secondary mt-1">打开后底部显示 AI 面试 Tab；关闭则隐藏该入口</div>
+      </div>
+      <a-switch
+        :checked="interviewAiEnabled"
+        :loading="saving"
+        checked-children="开"
+        un-checked-children="关"
+        @change="(v) => onChange('interviewAi', !!v)"
       />
     </div>
   </Card>
@@ -26,29 +52,54 @@
   });
 
   const { createMessage } = useMessage();
-  const enabled = ref(true);
+  const commentEnabled = ref(true);
+  const questionAiEnabled = ref(true);
+  const interviewAiEnabled = ref(true);
   const saving = ref(false);
+
+  function apply(data?: { commentEnabled?: boolean; questionAiEnabled?: boolean; interviewAiEnabled?: boolean }) {
+    commentEnabled.value = data?.commentEnabled !== false;
+    questionAiEnabled.value = data?.questionAiEnabled !== false;
+    interviewAiEnabled.value = data?.interviewAiEnabled !== false;
+  }
 
   async function load() {
     try {
-      const data = await getCoAppFeature();
-      enabled.value = data?.commentEnabled !== false;
+      apply(await getCoAppFeature());
     } catch (_e) {
-      enabled.value = true;
+      apply();
     }
   }
 
-  async function onChange(checked: boolean) {
-    const prev = enabled.value;
-    enabled.value = checked;
+  async function onChange(key: 'comment' | 'questionAi' | 'interviewAi', checked: boolean) {
+    const prev = {
+      commentEnabled: commentEnabled.value,
+      questionAiEnabled: questionAiEnabled.value,
+      interviewAiEnabled: interviewAiEnabled.value,
+    };
+    if (key === 'comment') commentEnabled.value = checked;
+    if (key === 'questionAi') questionAiEnabled.value = checked;
+    if (key === 'interviewAi') interviewAiEnabled.value = checked;
     saving.value = true;
     try {
-      const data = await saveCoAppFeature({ commentEnabled: checked });
-      enabled.value = data?.commentEnabled !== false;
-      createMessage.success(enabled.value ? '已开启 App 评论区' : '已关闭 App 评论区');
+      const data = await saveCoAppFeature({
+        commentEnabled: commentEnabled.value,
+        questionAiEnabled: questionAiEnabled.value,
+        interviewAiEnabled: interviewAiEnabled.value,
+      });
+      apply(data);
+      const labels = {
+        comment: 'App 评论区',
+        questionAi: '题目详情 AI',
+        interviewAi: '底部 AI 面试',
+      };
+      const on = key === 'comment' ? commentEnabled.value : key === 'questionAi' ? questionAiEnabled.value : interviewAiEnabled.value;
+      createMessage.success(on ? `已开启${labels[key]}` : `已关闭${labels[key]}`);
     } catch (_e) {
-      enabled.value = prev;
-      createMessage.error('评论区开关更新失败');
+      commentEnabled.value = prev.commentEnabled;
+      questionAiEnabled.value = prev.questionAiEnabled;
+      interviewAiEnabled.value = prev.interviewAiEnabled;
+      createMessage.error('开关更新失败');
     } finally {
       saving.value = false;
     }
