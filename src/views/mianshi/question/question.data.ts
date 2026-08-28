@@ -38,6 +38,29 @@ export function toJsonList(raw: unknown): string {
   return JSON.stringify(parseJsonList(raw));
 }
 
+/** 文本域：每行一条 B 站链接 / 嵌入代码 / 分享文案 */
+export function parseUrlLines(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof raw !== 'string' || !raw.trim()) {
+    return [];
+  }
+  const trimmed = raw.trim();
+  if (trimmed.startsWith('[')) {
+    return parseJsonList(trimmed);
+  }
+  return trimmed
+    .split(/\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+export function toUrlJson(raw: unknown): string {
+  const list = parseUrlLines(raw);
+  return list.length === 0 ? '' : JSON.stringify(list);
+}
+
 export const columns: BasicColumn[] = [
   {
     title: '题目ID',
@@ -262,6 +285,18 @@ export const formSchema: FormSchema[] = [
       placeholder: '输入后回车添加',
       tokenSeparators: [',', '，'],
       open: false,
+    },
+  },
+  {
+    field: 'bilibiliUrls',
+    label: 'B站视频',
+    component: 'InputTextArea',
+    helpMessage: '可空。每行一条，支持播放页链接、嵌入 iframe、或带标题的分享文案。有链接时 App 详情才显示「视频」Tab',
+    colProps: { span: 24 },
+    componentProps: {
+      rows: 4,
+      placeholder:
+        '每行一条，例如：\nhttps://www.bilibili.com/video/BV171846HEUo\n或粘贴嵌入代码 / 分享文案',
     },
   },
   {

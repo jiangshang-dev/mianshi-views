@@ -7,7 +7,7 @@
   import { ref, computed, unref } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
-  import { formSchema, parseJsonList, toJsonList } from './question.data';
+  import { formSchema, parseJsonList, parseUrlLines, toJsonList, toUrlJson } from './question.data';
   import { saveOrUpdate, queryById } from './question.api';
 
   const emit = defineEmits(['success', 'register']);
@@ -27,6 +27,7 @@
         ...record,
         tags: parseJsonList(record.tags),
         knowledgePoints: parseJsonList(record.knowledgePoints),
+        bilibiliUrls: parseUrlLines(record.bilibiliUrls).join('\n'),
       });
     }
   });
@@ -41,6 +42,7 @@
           ...values,
           tags: toJsonList(values.tags),
           knowledgePoints: toJsonList(values.knowledgePoints),
+          bilibiliUrls: toUrlJson(values.bilibiliUrls),
         },
         isUpdate.value
       );
