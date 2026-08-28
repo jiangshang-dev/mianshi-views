@@ -117,6 +117,39 @@ export const columns: BasicColumn[] = [
     customRender: ({ text }) => (text == null || text === '' ? 0 : text),
   },
   {
+    title: '评论开关',
+    dataIndex: 'commentEnabled',
+    width: 100,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === STATUS_OFF ? STATUS_OFF : STATUS_ON,
+        options: [STATUS_ON, STATUS_OFF],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, commentEnabled: val }, true)
+            .then(() => {
+              record.commentEnabled = val;
+              if (val === STATUS_ON) {
+                record.commentViolateCount = 0;
+              }
+              createMessage.success(val === STATUS_ON ? '已开启评论' : '已关闭评论');
+            })
+            .catch(() => {
+              createMessage.error('评论开关更新失败');
+            });
+        },
+      });
+    },
+  },
+  {
+    title: '评论违规',
+    dataIndex: 'commentViolateCount',
+    width: 90,
+    align: 'center',
+    customRender: ({ text }) => (text == null || text === '' ? 0 : text),
+  },
+  {
     title: '创建时间',
     dataIndex: 'createTime',
     width: 170,
@@ -242,6 +275,22 @@ export const formSchema: FormSchema[] = [
   {
     field: 'aiViolateCount',
     label: 'AI违规次数',
+    component: 'InputNumber',
+    dynamicDisabled: true,
+    ifShow: ({ values }) => !!values.id,
+  },
+  {
+    field: 'commentEnabled',
+    label: '评论开关',
+    component: 'JSwitch',
+    defaultValue: STATUS_ON,
+    componentProps: {
+      options: [STATUS_ON, STATUS_OFF],
+    },
+  },
+  {
+    field: 'commentViolateCount',
+    label: '评论违规次数',
     component: 'InputNumber',
     dynamicDisabled: true,
     ifShow: ({ values }) => !!values.id,

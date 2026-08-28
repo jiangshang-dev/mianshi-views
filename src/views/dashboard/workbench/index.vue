@@ -14,7 +14,8 @@
         />
       </div>
       <div class="lg:w-3/10 w-full enter-y">
-        <QuickNav :loading="loading" class="enter-y" />
+        <CommentFeatureCard :loading="loading" class="enter-y" />
+        <QuickNav :loading="loading" class="!my-4 enter-y" />
         <Card class="!my-4 enter-y" :loading="loading">
           <img class="xl:h-50 h-30 mx-auto" src="../../../assets/svg/illustration.svg" />
         </Card>
@@ -35,6 +36,7 @@
   import WorkbenchHeader from './components/WorkbenchHeader.vue';
   import TodoCard from './components/TodoCard.vue';
   import QuickNav from './components/QuickNav.vue';
+  import CommentFeatureCard from './components/CommentFeatureCard.vue';
   import DynamicInfo from './components/DynamicInfo.vue';
   import OfferTrendChart from './components/OfferTrendChart.vue';
   import {

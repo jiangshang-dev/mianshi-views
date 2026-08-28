@@ -8,6 +8,7 @@ enum Api {
   interviewTrend = '/mianshi/dashboard/interviewTrend',
   hotCategories = '/mianshi/dashboard/hotCategories',
   weakTopics = '/mianshi/dashboard/weakTopics',
+  appFeature = '/mianshi/appFeature',
 }
 
 export interface CoOverview {
@@ -79,3 +80,11 @@ export const getCoHotCategories = (limit = 7) =>
   defHttp.get<CoRankItem[]>({ url: Api.hotCategories, params: { limit } });
 export const getCoWeakTopics = (limit = 7) =>
   defHttp.get<CoRankItem[]>({ url: Api.weakTopics, params: { limit } });
+
+export interface CoAppFeature {
+  commentEnabled: boolean;
+}
+
+export const getCoAppFeature = () => defHttp.get<CoAppFeature>({ url: Api.appFeature });
+export const saveCoAppFeature = (data: CoAppFeature) =>
+  defHttp.post<CoAppFeature>({ url: Api.appFeature, data });
