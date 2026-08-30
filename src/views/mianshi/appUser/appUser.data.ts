@@ -61,6 +61,16 @@ export const columns: BasicColumn[] = [
     customRender: ({ text }) => sourceLabel(text),
   },
   {
+    title: '登录设备',
+    dataIndex: 'loginDevice',
+    width: 160,
+  },
+  {
+    title: '登录IP',
+    dataIndex: 'ipAddress',
+    width: 140,
+  },
+  {
     title: '状态',
     dataIndex: 'status',
     width: 90,
@@ -198,6 +208,12 @@ export const searchFormSchema: FormSchema[] = [
       placeholder: '鸿蒙 / iOS',
     },
   },
+  {
+    field: 'loginDevice',
+    label: '登录设备',
+    component: 'Input',
+    colProps: { span: 6 },
+  },
 ];
 
 export const formSchema: FormSchema[] = [
@@ -253,6 +269,20 @@ export const formSchema: FormSchema[] = [
       allowClear: true,
       placeholder: '鸿蒙 / iOS',
     },
+  },
+  {
+    field: 'loginDevice',
+    label: '登录设备',
+    component: 'Input',
+    componentProps: {
+      placeholder: '如 HUAWEI Mate 60',
+    },
+  },
+  {
+    field: 'ipAddress',
+    label: '登录IP',
+    component: 'Input',
+    dynamicDisabled: true,
   },
   {
     field: 'status',

@@ -37,6 +37,16 @@ export const columns: BasicColumn[] = [
     dataIndex: 'updateTime',
     width: 170,
   },
+  {
+    title: '登录设备',
+    dataIndex: 'userDevice',
+    width: 160,
+  },
+  {
+    title: '登录IP',
+    dataIndex: 'ipAddress',
+    width: 140,
+  },
 ];
 
 export const searchFormSchema: FormSchema[] = [

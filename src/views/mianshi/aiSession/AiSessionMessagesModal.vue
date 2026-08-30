@@ -12,6 +12,7 @@
     <div v-else class="msg-scroll">
       <div class="mb-3 text-gray-500">
         {{ meta.scene || '会话' }} · {{ meta.username || meta.userId }} · {{ meta.questionTitle }}
+        <div v-if="sessionTrace" class="mt-1 text-xs text-gray-400">{{ sessionTrace }}</div>
       </div>
       <div
         v-for="item in messages"
@@ -23,6 +24,9 @@
           <span>{{ item.role === 'user' ? '用户提问' : 'AI 回复' }}</span>
           <span>{{ item.createTime }}</span>
         </div>
+        <div v-if="item.role === 'user' && messageTrace(item)" class="mb-1 text-xs text-gray-400">
+          {{ messageTrace(item) }}
+        </div>
         <pre v-if="item.role === 'user'" class="m-0 whitespace-pre-wrap break-words text-sm text-gray-800">{{ item.content }}</pre>
         <div v-else class="ai-md">
           <MarkdownViewer :value="item.content || ''" />
@@ -32,7 +36,7 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { MarkdownViewer } from '/@/components/Markdown';
   import { listMessages } from './aiSession.api';
@@ -40,6 +44,19 @@
   const loading = ref(false);
   const messages = ref<any[]>([]);
   const meta = ref<Record<string, any>>({});
+
+  const messageTrace = (item: Record<string, any>) => {
+    return [item?.userDevice, item?.ipAddress].filter((v) => !!v).join(' · ');
+  };
+
+  const sessionTrace = computed(() => {
+    const fromMeta = [meta.value.userDevice, meta.value.ipAddress].filter((v) => !!v).join(' · ');
+    if (fromMeta) {
+      return fromMeta;
+    }
+    const hit = messages.value.find((item) => item.userDevice || item.ipAddress);
+    return hit ? messageTrace(hit) : '';
+  });
 
   const [registerModal, { setModalProps }] = useModalInner(async (data) => {
     meta.value = data?.record || {};
