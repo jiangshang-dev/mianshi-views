@@ -123,6 +123,7 @@
   });
   const liveMessage = computed(
     () =>
+      // 产出=进入验收的条数；模型空 JSON 时产出/跳过都是 0，message 才会写「第 x/n 段」
       `整理中：已入库 ${live.value.insertedCount}/${live.value.limitNum}，产出 ${live.value.rawCount}，跳过 ${live.value.skippedCount}。${live.value.message}`,
   );
   const groupOptions = ref<any[]>([]);
@@ -223,7 +224,7 @@
       });
       await reload();
       listenProgress(task?.id);
-      message.info('已开始生成，进度实时推送，不再轮询刷表');
+      message.info('正在开始生成，请稍等...');
     } catch (e) {
       running.value = false;
     }

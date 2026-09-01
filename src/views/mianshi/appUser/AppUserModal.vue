@@ -7,7 +7,7 @@
   import { ref, computed, unref } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
-  import { formSchema } from './appUser.data';
+  import { formSchema, isMemberActive, memberExpireForPlan } from './appUser.data';
   import { saveOrUpdate, queryById } from './appUser.api';
 
   const emit = defineEmits(['success', 'register']);
@@ -23,7 +23,11 @@
     isUpdate.value = !!data?.isUpdate;
     if (unref(isUpdate)) {
       const record = await queryById({ id: data.record.id });
-      await setFieldsValue({ ...record });
+      await setFieldsValue({
+        ...record,
+        memberStatus: isMemberActive(record) ? 1 : 0,
+        memberPlanCode: record?.memberPlanCode || 'lifetime',
+      });
     }
   });
   const getTitle = computed(() => (!unref(isUpdate) ? '新增App用户' : '编辑App用户'));
@@ -32,7 +36,17 @@
     try {
       const values = await validate();
       setModalProps({ confirmLoading: true });
-      await saveOrUpdate(values, isUpdate.value);
+      const memberOn = Number(values.memberStatus) === 1;
+      const planCode = values.memberPlanCode || 'lifetime';
+      await saveOrUpdate(
+        {
+          ...values,
+          memberStatus: memberOn ? 1 : 0,
+          memberPlanCode: planCode,
+          memberExpireTime: memberOn ? memberExpireForPlan(planCode, values.memberExpireTime) : values.memberExpireTime,
+        },
+        isUpdate.value,
+      );
       closeModal();
       emit('success');
     } finally {

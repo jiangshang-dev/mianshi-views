@@ -5,6 +5,7 @@ import JSwitch from '/@/components/Form/src/jeecg/components/JSwitch.vue';
 import { listCategoriesByGroup } from '../category/category.api';
 import { listAllGroups } from '../categoryGroup/categoryGroup.api';
 import { saveOrUpdate } from './question.api';
+import QuestionPolishEditor from './QuestionPolishEditor.vue';
 
 const DIFFICULTY_OPTIONS = [
   { label: '初级', value: '初级' },
@@ -302,18 +303,42 @@ export const formSchema: FormSchema[] = [
   {
     field: 'content',
     label: '标准答案',
-    component: 'JMarkdownEditor',
-    helpMessage: '支持 Markdown，工具栏可插入图片、代码块、表格',
+    component: 'Input',
+    helpMessage: '支持 Markdown。点「AI 润色」流式改稿，对照差异后再插入或丢弃',
     colProps: { span: 24 },
-    componentProps: { height: 320 },
+    render: ({ model, field }) => {
+      return h(QuestionPolishEditor, {
+        value: model[field],
+        height: 320,
+        fieldType: 'content',
+        title: model.title,
+        categoryName: model.categoryName,
+        questionId: model.id,
+        'onUpdate:value': (val: string) => {
+          model[field] = val;
+        },
+      });
+    },
   },
   {
     field: 'interviewAnswer',
     label: '面试回答',
-    component: 'JMarkdownEditor',
-    helpMessage: '支持 Markdown，工具栏可插入图片、代码块、表格',
+    component: 'Input',
+    helpMessage: '支持 Markdown。点「AI 润色」流式改稿，对照差异后再插入或丢弃',
     colProps: { span: 24 },
-    componentProps: { height: 280 },
+    render: ({ model, field }) => {
+      return h(QuestionPolishEditor, {
+        value: model[field],
+        height: 280,
+        fieldType: 'interviewAnswer',
+        title: model.title,
+        categoryName: model.categoryName,
+        questionId: model.id,
+        'onUpdate:value': (val: string) => {
+          model[field] = val;
+        },
+      });
+    },
   },
   {
     field: 'viewCount',

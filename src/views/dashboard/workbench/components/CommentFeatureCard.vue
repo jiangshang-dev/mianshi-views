@@ -2,6 +2,19 @@
   <Card title="App 功能开关" v-bind="$attrs">
     <div class="flex items-center justify-between">
       <div class="pr-4">
+        <div class="text-lg">会员总开关</div>
+        <div class="text-secondary mt-1">打开后 AI 需会员、展示会员标识与付费入口；关闭后会员功能全部失效，AI 不再校验额度</div>
+      </div>
+      <a-switch
+        :checked="memberEnabled"
+        :loading="saving"
+        checked-children="开"
+        un-checked-children="关"
+        @change="(v) => onChange('member', !!v)"
+      />
+    </div>
+    <div class="flex items-center justify-between !mt-4 pt-4" style="border-top: 1px solid #f0f0f0">
+      <div class="pr-4">
         <div class="text-lg">App 评论区</div>
         <div class="text-secondary mt-1">打开后题目详情显示评论；关闭则整块隐藏</div>
       </div>
@@ -51,16 +64,34 @@
     loading: Boolean,
   });
 
+  type FeatureKey = 'member' | 'comment' | 'questionAi' | 'interviewAi';
+
   const { createMessage } = useMessage();
+  const memberEnabled = ref(true);
   const commentEnabled = ref(true);
   const questionAiEnabled = ref(true);
   const interviewAiEnabled = ref(true);
   const saving = ref(false);
 
-  function apply(data?: { commentEnabled?: boolean; questionAiEnabled?: boolean; interviewAiEnabled?: boolean }) {
+  function apply(data?: {
+    memberEnabled?: boolean;
+    commentEnabled?: boolean;
+    questionAiEnabled?: boolean;
+    interviewAiEnabled?: boolean;
+  }) {
+    memberEnabled.value = data?.memberEnabled !== false;
     commentEnabled.value = data?.commentEnabled !== false;
     questionAiEnabled.value = data?.questionAiEnabled !== false;
     interviewAiEnabled.value = data?.interviewAiEnabled !== false;
+  }
+
+  function snapshot() {
+    return {
+      memberEnabled: memberEnabled.value,
+      commentEnabled: commentEnabled.value,
+      questionAiEnabled: questionAiEnabled.value,
+      interviewAiEnabled: interviewAiEnabled.value,
+    };
   }
 
   async function load() {
@@ -71,31 +102,32 @@
     }
   }
 
-  async function onChange(key: 'comment' | 'questionAi' | 'interviewAi', checked: boolean) {
-    const prev = {
-      commentEnabled: commentEnabled.value,
-      questionAiEnabled: questionAiEnabled.value,
-      interviewAiEnabled: interviewAiEnabled.value,
-    };
+  async function onChange(key: FeatureKey, checked: boolean) {
+    const prev = snapshot();
+    if (key === 'member') memberEnabled.value = checked;
     if (key === 'comment') commentEnabled.value = checked;
     if (key === 'questionAi') questionAiEnabled.value = checked;
     if (key === 'interviewAi') interviewAiEnabled.value = checked;
     saving.value = true;
     try {
-      const data = await saveCoAppFeature({
-        commentEnabled: commentEnabled.value,
-        questionAiEnabled: questionAiEnabled.value,
-        interviewAiEnabled: interviewAiEnabled.value,
-      });
-      apply(data);
-      const labels = {
+      apply(await saveCoAppFeature(snapshot()));
+      const labels: Record<FeatureKey, string> = {
+        member: '会员总开关',
         comment: 'App 评论区',
         questionAi: '题目详情 AI',
         interviewAi: '底部 AI 面试',
       };
-      const on = key === 'comment' ? commentEnabled.value : key === 'questionAi' ? questionAiEnabled.value : interviewAiEnabled.value;
+      const on =
+        key === 'member'
+          ? memberEnabled.value
+          : key === 'comment'
+            ? commentEnabled.value
+            : key === 'questionAi'
+              ? questionAiEnabled.value
+              : interviewAiEnabled.value;
       createMessage.success(on ? `已开启${labels[key]}` : `已关闭${labels[key]}`);
     } catch (_e) {
+      memberEnabled.value = prev.memberEnabled;
       commentEnabled.value = prev.commentEnabled;
       questionAiEnabled.value = prev.questionAiEnabled;
       interviewAiEnabled.value = prev.interviewAiEnabled;

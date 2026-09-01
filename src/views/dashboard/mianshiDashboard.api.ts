@@ -82,6 +82,7 @@ export const getCoWeakTopics = (limit = 7) =>
   defHttp.get<CoRankItem[]>({ url: Api.weakTopics, params: { limit } });
 
 export interface CoAppFeature {
+  memberEnabled: boolean;
   commentEnabled: boolean;
   questionAiEnabled: boolean;
   interviewAiEnabled: boolean;
