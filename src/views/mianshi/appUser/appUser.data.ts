@@ -16,6 +16,7 @@ const CLIENT_SOURCE_OPTIONS = [
 ];
 
 export const MEMBER_PLAN_OPTIONS = [
+  { label: '七天会员', value: 'week', days: 7 },
   { label: '月会员', value: 'month', days: 30 },
   { label: '季会员', value: 'quarter', days: 90 },
   { label: '年会员', value: 'year', days: 365 },
@@ -33,6 +34,18 @@ function planLabel(code?: string) {
 function planDays(code?: string) {
   const hit = MEMBER_PLAN_OPTIONS.find((item) => item.value === code);
   return hit ? hit.days : 0;
+}
+
+function remainDays(expire?: number) {
+  const end = Number(expire);
+  if (!end) {
+    return 0;
+  }
+  const ms = end - Date.now();
+  if (ms <= 0) {
+    return 0;
+  }
+  return Math.ceil(ms / 86400000);
 }
 
 export function isMemberActive(record: { memberStatus?: number; memberExpireTime?: number }) {
@@ -72,7 +85,13 @@ export function memberLevelText(record: {
     if (!expire) {
       return name || '永久会员';
     }
-    return `${name} · 至 ${dateUtil(expire).format('YYYY-MM-DD')}`;
+    const timedName =
+      record?.memberPlanCode === 'lifetime' || !name
+        ? remainDays(expire) <= 10
+          ? '七天会员'
+          : '会员'
+        : name;
+    return `${timedName} · 至 ${dateUtil(expire).format('YYYY-MM-DD')}`;
   }
   if (name) {
     return `${name}（已过期）`;
