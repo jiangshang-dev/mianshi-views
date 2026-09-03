@@ -86,6 +86,8 @@ export interface CoAppFeature {
   commentEnabled: boolean;
   questionAiEnabled: boolean;
   interviewAiEnabled: boolean;
+  blogEnabled: boolean;
+  forumEnabled: boolean;
 }
 
 export const getCoAppFeature = () => defHttp.get<CoAppFeature>({ url: Api.appFeature });

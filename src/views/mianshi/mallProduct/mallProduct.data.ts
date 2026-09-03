@@ -20,6 +20,12 @@ export const PAY_TYPES = [
   { label: '积分或现金', value: 'both' },
 ];
 
+export const VIP_CASH_TYPES = [
+  { label: '原价', value: 'none' },
+  { label: '免费', value: 'free' },
+  { label: '折扣', value: 'discount' },
+];
+
 export function fenToYuan(fen?: number | string | null): number | undefined {
   if (fen === undefined || fen === null || fen === '') {
     return undefined;
@@ -62,6 +68,27 @@ export const columns: BasicColumn[] = [
     dataIndex: 'priceFen',
     width: 100,
     customRender: ({ text }) => (text == null ? '-' : fenToYuan(text)?.toFixed(2)),
+  },
+  {
+    title: '会员积分',
+    dataIndex: 'vipPointsFree',
+    width: 90,
+    customRender: ({ text }) => (text === 0 || text === '0' ? '原价' : '免费'),
+  },
+  {
+    title: '会员现金',
+    dataIndex: 'vipCashType',
+    width: 90,
+    customRender: ({ text, record }) => {
+      if (text === 'free') {
+        return '免费';
+      }
+      if (text === 'discount') {
+        const pct = Number(record?.vipDiscountPct || 80);
+        return `付${pct}%`;
+      }
+      return '原价';
+    },
   },
   {
     title: '运费(元)',
@@ -226,6 +253,34 @@ export const formSchema: FormSchema[] = [
     ifShow: ({ values }) => values.goodsType === 'virtual',
     helpMessage: '大于 0 时，用户兑换/支付完成后自动开通对应天数会员。七天会员填 7。',
     componentProps: { min: 0, precision: 0 },
+  },
+  {
+    field: 'vipPointsFree',
+    label: '会员积分',
+    component: 'JSwitch',
+    defaultValue: 1,
+    ifShow: ({ values }) => values.payType !== 'cash',
+    componentProps: { options: [1, 0] },
+    helpMessage: '打开后，有效会员兑换该积分商品不扣积分',
+  },
+  {
+    field: 'vipCashType',
+    label: '会员现金',
+    component: 'Select',
+    defaultValue: 'none',
+    ifShow: ({ values }) => values.payType === 'cash' || values.payType === 'both',
+    componentProps: { options: VIP_CASH_TYPES },
+    helpMessage: '原价/免费/折扣。折扣按折后百分比计算，80 表示八折',
+  },
+  {
+    field: 'vipDiscountPct',
+    label: '折后百分比',
+    component: 'InputNumber',
+    defaultValue: 80,
+    ifShow: ({ values }) =>
+      (values.payType === 'cash' || values.payType === 'both') && values.vipCashType === 'discount',
+    componentProps: { min: 1, max: 99, precision: 0, addonAfter: '%' },
+    helpMessage: '80 表示会员付原价的 80%（八折）',
   },
   { field: 'sortNo', label: '排序', component: 'InputNumber', defaultValue: 0 },
   {

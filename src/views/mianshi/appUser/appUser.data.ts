@@ -299,6 +299,72 @@ export const columns: BasicColumn[] = [
     customRender: ({ text }) => (text == null || text === '' ? 0 : text),
   },
   {
+    title: '专栏评论',
+    dataIndex: 'blogCommentEnabled',
+    width: 100,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === STATUS_OFF ? STATUS_OFF : STATUS_ON,
+        options: [STATUS_ON, STATUS_OFF],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, blogCommentEnabled: val }, true)
+            .then(() => {
+              record.blogCommentEnabled = val;
+              if (val === STATUS_ON) {
+                record.blogViolateCount = 0;
+              }
+              createMessage.success(val === STATUS_ON ? '已开启专栏评论' : '已关闭专栏评论');
+            })
+            .catch(() => {
+              createMessage.error('专栏评论开关更新失败');
+            });
+        },
+      });
+    },
+  },
+  {
+    title: '专栏违规',
+    dataIndex: 'blogViolateCount',
+    width: 90,
+    align: 'center',
+    customRender: ({ text }) => (text == null || text === '' ? 0 : text),
+  },
+  {
+    title: '广场发帖',
+    dataIndex: 'forumPostEnabled',
+    width: 100,
+    align: 'center',
+    customRender: ({ text, record }) => {
+      return h(JSwitch, {
+        value: Number(text) === STATUS_OFF ? STATUS_OFF : STATUS_ON,
+        options: [STATUS_ON, STATUS_OFF],
+        onChange: (val) => {
+          const { createMessage } = useMessage();
+          saveOrUpdate({ id: record.id, forumPostEnabled: val }, true)
+            .then(() => {
+              record.forumPostEnabled = val;
+              if (val === STATUS_ON) {
+                record.forumViolateCount = 0;
+              }
+              createMessage.success(val === STATUS_ON ? '已开启广场发帖' : '已关闭广场发帖');
+            })
+            .catch(() => {
+              createMessage.error('广场发帖开关更新失败');
+            });
+        },
+      });
+    },
+  },
+  {
+    title: '广场违规',
+    dataIndex: 'forumViolateCount',
+    width: 90,
+    align: 'center',
+    customRender: ({ text }) => (text == null || text === '' ? 0 : text),
+  },
+  {
     title: '创建时间',
     dataIndex: 'createTime',
     width: 170,
@@ -501,6 +567,40 @@ export const formSchema: FormSchema[] = [
   {
     field: 'commentViolateCount',
     label: '评论违规次数',
+    component: 'InputNumber',
+    dynamicDisabled: true,
+    ifShow: ({ values }) => !!values.id,
+  },
+  {
+    field: 'blogCommentEnabled',
+    label: '专栏评论开关',
+    component: 'JSwitch',
+    defaultValue: STATUS_ON,
+    componentProps: {
+      options: [STATUS_ON, STATUS_OFF],
+    },
+    helpMessage: '关闭后该用户不能在专栏文章下评论',
+  },
+  {
+    field: 'blogViolateCount',
+    label: '专栏违规次数',
+    component: 'InputNumber',
+    dynamicDisabled: true,
+    ifShow: ({ values }) => !!values.id,
+  },
+  {
+    field: 'forumPostEnabled',
+    label: '广场发帖开关',
+    component: 'JSwitch',
+    defaultValue: STATUS_ON,
+    componentProps: {
+      options: [STATUS_ON, STATUS_OFF],
+    },
+    helpMessage: '关闭后该用户不能发主帖也不能回帖',
+  },
+  {
+    field: 'forumViolateCount',
+    label: '广场违规次数',
     component: 'InputNumber',
     dynamicDisabled: true,
     ifShow: ({ values }) => !!values.id,
