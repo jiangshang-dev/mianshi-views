@@ -11,22 +11,22 @@ export const columns: BasicColumn[] = [
   {
     title: '操作人ID',
     dataIndex: 'userid',
-    width: 80,
+    width: 120,
   },
   {
     title: '操作人',
     dataIndex: 'username',
-    width: 80,
+    width: 120,
   },
   {
     title: 'IP',
     dataIndex: 'ip',
-    width: 60,
+    width: 100,
   },
   {
     title: '耗时(毫秒)',
     dataIndex: 'costTime',
-    width: 50,
+    width: 100,
   },
   {
     title: '创建时间',
@@ -37,7 +37,7 @@ export const columns: BasicColumn[] = [
   {
     title: '客户端类型',
     dataIndex: 'clientType_dictText',
-    width: 50,
+    width: 100,
   },
 ];
 
@@ -49,7 +49,7 @@ export const operationLogColumn: BasicColumn[] = [
   {
     title: '操作类型',
     dataIndex: 'operateType_dictText',
-    width: 40,
+    width: 100,
   },
 ];
 
