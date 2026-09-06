@@ -184,6 +184,13 @@ export const formSchema: FormSchema[] = [
     helpMessage: '选「积分或现金」时，App 下单页让用户二选一',
   },
   {
+    field: 'iapProductId',
+    label: '华为 IAP 商品 ID',
+    component: 'Input',
+    ifShow: ({ values }) => values.payType === 'cash' || values.payType === 'both',
+    helpMessage: '与 AGC「应用内购买」商品 ID 完全一致。消耗型填贴纸等可重复买的商品；会员天数虚拟商品按非续期订阅。未填则 App 无法拉起华为支付。',
+  },
+  {
     field: 'pointsPrice',
     label: '积分价',
     component: 'InputNumber',
@@ -237,7 +244,7 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
     required: true,
     ifShow: ({ values }) => values.goodsType === 'pan',
-    helpMessage: '不会出现在商品详情。积分兑换后立即下发；现金单等后台确认收款后再下发到订单。',
+    helpMessage: '不会出现在商品详情。积分兑换或华为支付成功后写入订单。',
   },
   {
     field: 'panCode',

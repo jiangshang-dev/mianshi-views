@@ -9,6 +9,7 @@ export const columns: BasicColumn[] = [
   { title: '标题', dataIndex: 'title', width: 240 },
   { title: '分类', dataIndex: 'categoryName', width: 100 },
   { title: '作者', dataIndex: 'nickname', width: 120 },
+  { title: 'IP', dataIndex: 'ipAddress', width: 140 },
   { title: '回复', dataIndex: 'replyCount', width: 70 },
   { title: '点赞', dataIndex: 'likeCount', width: 70 },
   {
@@ -74,6 +75,7 @@ export const formSchema: FormSchema[] = [
   { field: 'id', label: '主键', component: 'Input', show: false },
   { field: 'title', label: '标题', component: 'Input', dynamicDisabled: true },
   { field: 'nickname', label: '作者', component: 'Input', dynamicDisabled: true },
+  { field: 'ipAddress', label: 'IP', component: 'Input', dynamicDisabled: true },
   { field: 'content', label: '正文', component: 'InputTextArea', componentProps: { rows: 8 }, dynamicDisabled: true },
   { field: 'pinned', label: '置顶', component: 'JSwitch', componentProps: { options: [1, 0] } },
   { field: 'featured', label: '精华', component: 'JSwitch', componentProps: { options: [1, 0] } },

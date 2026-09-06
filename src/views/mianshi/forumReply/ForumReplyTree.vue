@@ -13,6 +13,7 @@
             <span class="reply-tree__name">{{ item.nickname || '用户' }}</span>
             <span v-if="item.replyToNickname" class="reply-tree__to">回复 {{ item.replyToNickname }}</span>
             <span class="reply-tree__time">{{ item.createTime || '' }}</span>
+            <span v-if="item.ipAddress" class="reply-tree__ip">IP {{ item.ipAddress }}</span>
             <a-tag :color="statusColor(item.status)">{{ statusText(item.status) }}</a-tag>
             <a-tag v-if="isFeatured(item)" color="gold">精华</a-tag>
             <span class="reply-tree__like">赞 {{ item.likeCount || 0 }}</span>
@@ -193,6 +194,10 @@
   }
   .reply-tree__to {
     color: #2563eb;
+  }
+  .reply-tree__ip {
+    color: #9ca3af;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   .reply-tree__content {
     margin-top: 6px;

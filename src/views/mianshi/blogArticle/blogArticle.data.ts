@@ -26,6 +26,7 @@ export const columns: BasicColumn[] = [
   { title: '作者', dataIndex: 'authorName', width: 100 },
   { title: '阅读', dataIndex: 'viewCount', width: 70 },
   { title: '点赞', dataIndex: 'likeCount', width: 70 },
+  { title: '评论', dataIndex: 'commentCount', width: 70 },
   {
     title: '推荐',
     dataIndex: 'recommend',

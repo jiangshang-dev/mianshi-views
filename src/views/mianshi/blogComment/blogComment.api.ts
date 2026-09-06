@@ -3,6 +3,7 @@ import { Modal } from 'ant-design-vue';
 
 enum Api {
   list = '/mianshi/blogComment/list',
+  tree = '/mianshi/blogComment/tree',
   edit = '/mianshi/blogComment/edit',
   get = '/mianshi/blogComment/queryById',
   delete = '/mianshi/blogComment/delete',
@@ -10,6 +11,7 @@ enum Api {
 }
 
 export const list = (params) => defHttp.get({ url: Api.list, params });
+export const listTree = (articleId: string) => defHttp.get({ url: Api.tree, params: { articleId } });
 export const saveOrUpdate = (params) => defHttp.post({ url: Api.edit, params });
 export const queryById = (params) => defHttp.get({ url: Api.get, params });
 export const deleteOne = (params, handleSuccess) =>

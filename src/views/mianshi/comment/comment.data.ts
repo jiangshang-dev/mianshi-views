@@ -27,6 +27,7 @@ export const columns: BasicColumn[] = [
     },
   },
   { title: '昵称', dataIndex: 'nickname', width: 120 },
+  { title: 'IP', dataIndex: 'ipAddress', width: 140 },
   {
     title: '回复数',
     dataIndex: 'replyCount',

@@ -23,6 +23,7 @@
       </template>
     </BasicTable>
     <EditModal @register="registerModal" @success="reload" />
+    <CommentsModal @register="registerCommentModal" @success="reload" />
   </div>
 </template>
 <script lang="ts" name="mianshi-blogArticle" setup>
@@ -31,9 +32,11 @@
   import { list, deleteOne, batchDelete } from './blogArticle.api';
   import { columns, searchFormSchema } from './blogArticle.data';
   import EditModal from './BlogArticleModal.vue';
+  import CommentsModal from '../blogComment/BlogCommentCommentsModal.vue';
   import { useListPage } from '/@/hooks/system/useListPage';
 
   const [registerModal, { openModal }] = useModal();
+  const [registerCommentModal, { openModal: openCommentModal }] = useModal();
   const { tableContext } = useListPage({
     designScope: 'mianshi-blogArticle',
     tableProps: {
@@ -41,7 +44,7 @@
       api: list,
       columns,
       formConfig: { schemas: searchFormSchema },
-      actionColumn: { width: 140 },
+      actionColumn: { width: 180 },
       showIndexColumn: true,
     },
   });
@@ -49,6 +52,7 @@
 
   function getActions(record) {
     return [
+      { label: '评论', onClick: () => openCommentModal(true, { record }) },
       { label: '编辑', onClick: () => openModal(true, { record, isUpdate: true }) },
       { label: '删除', popConfirm: { title: '是否确认删除', confirm: () => deleteOne({ id: record.id }, reload) } },
     ];

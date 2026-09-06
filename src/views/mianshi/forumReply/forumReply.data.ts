@@ -3,6 +3,7 @@ import { BasicColumn, FormSchema } from '/@/components/Table';
 export const columns: BasicColumn[] = [
   { title: '内容', dataIndex: 'content', width: 280 },
   { title: '作者', dataIndex: 'nickname', width: 120 },
+  { title: 'IP', dataIndex: 'ipAddress', width: 140 },
   { title: '主帖ID', dataIndex: 'postId', width: 180 },
   { title: '点赞', dataIndex: 'likeCount', width: 70 },
   {
@@ -27,6 +28,7 @@ export const searchFormSchema: FormSchema[] = [
 export const formSchema: FormSchema[] = [
   { field: 'id', label: '主键', component: 'Input', show: false },
   { field: 'nickname', label: '作者', component: 'Input', dynamicDisabled: true },
+  { field: 'ipAddress', label: 'IP', component: 'Input', dynamicDisabled: true },
   { field: 'content', label: '内容', component: 'InputTextArea', componentProps: { rows: 6 }, dynamicDisabled: true },
   { field: 'featured', label: '精华', component: 'JSwitch', componentProps: { options: [1, 0] } },
   {

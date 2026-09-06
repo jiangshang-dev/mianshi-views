@@ -27,6 +27,7 @@
       <a-descriptions :column="1" bordered size="small">
         <a-descriptions-item label="题目ID">{{ detail.questionId }}</a-descriptions-item>
         <a-descriptions-item label="用户">{{ detail.nickname || '-' }}（{{ detail.userId || '-' }}）</a-descriptions-item>
+        <a-descriptions-item label="IP">{{ detail.ipAddress || '-' }}</a-descriptions-item>
         <a-descriptions-item label="状态">{{ Number(detail.status) === 1 ? '公开' : '审核未过' }}</a-descriptions-item>
         <a-descriptions-item label="未过原因">{{ detail.rejectReason || '-' }}</a-descriptions-item>
         <a-descriptions-item label="回复给">{{ detail.replyToNickname || '-' }}</a-descriptions-item>
@@ -45,7 +46,7 @@
       >
         <div class="flex items-center justify-between">
           <span class="font-medium">{{ row.nickname || '用户' }}</span>
-          <span class="text-secondary text-xs">{{ row.createTime }}</span>
+          <span class="text-secondary text-xs">{{ row.createTime }}{{ row.ipAddress ? ` · IP ${row.ipAddress}` : '' }}</span>
         </div>
         <div class="mt-1">
           <span v-if="row.replyToNickname" class="text-blue-500">回复 @{{ row.replyToNickname }}：</span>
@@ -70,6 +71,7 @@
     depth: number;
     active: boolean;
     nickname: string;
+    ipAddress: string;
     content: string;
     replyToNickname: string;
     status: number;
@@ -118,6 +120,7 @@
       depth,
       active: node.id === activeId,
       nickname: node.nickname || '用户',
+      ipAddress: node.ipAddress || '',
       content: node.content || '',
       replyToNickname: node.replyToNickname || '',
       status: node.status,
