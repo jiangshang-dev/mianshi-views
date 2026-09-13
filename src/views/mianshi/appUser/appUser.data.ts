@@ -23,9 +23,36 @@ export const MEMBER_PLAN_OPTIONS = [
   { label: '永久会员', value: 'lifetime', days: 0 },
 ];
 
-function planLabel(code?: string) {
+function planLabel(code?: string, expire?: number) {
   if (!code) {
     return '';
+  }
+  if (/^d\d+$/.test(code)) {
+    return `${code.slice(1)}天体验会员`;
+  }
+  if (code === 'week') {
+    const r = remainDays(expire);
+    if (r > 0 && r < 7) {
+      return `${r}天体验会员`;
+    }
+  }
+  if (code === 'mall' || code === 'lifetime') {
+    const r = remainDays(expire);
+    if (expire && Number(expire) > 0 && r > 0) {
+      if (r < 7) {
+        return `${r}天体验会员`;
+      }
+      if (r < 30) {
+        return '七天会员';
+      }
+      if (r < 90) {
+        return '月会员';
+      }
+      if (r < 365) {
+        return '季会员';
+      }
+      return '年会员';
+    }
   }
   const hit = MEMBER_PLAN_OPTIONS.find((item) => item.value === code);
   return hit ? hit.label : code;
@@ -76,21 +103,16 @@ export function memberLevelText(record: {
   memberPlanCode?: string;
   memberExpireTime?: number;
 }) {
-  const name = planLabel(record?.memberPlanCode);
+  const expire = Number(record?.memberExpireTime);
+  const name = planLabel(record?.memberPlanCode, expire);
   if (!name && Number(record?.memberStatus) !== 1) {
     return '非会员';
   }
   if (isMemberActive(record)) {
-    const expire = Number(record?.memberExpireTime);
     if (!expire) {
       return name || '永久会员';
     }
-    const timedName =
-      record?.memberPlanCode === 'lifetime' || !name
-        ? remainDays(expire) <= 10
-          ? '七天会员'
-          : '会员'
-        : name;
+    const timedName = name || '会员';
     return `${timedName} · 至 ${dateUtil(expire).format('YYYY-MM-DD')}`;
   }
   if (name) {
