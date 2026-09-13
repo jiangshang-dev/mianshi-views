@@ -7,9 +7,9 @@ export const columns: BasicColumn[] = [
   { title: '用户昵称', dataIndex: 'nickname', width: 140 },
   { title: '收货人', dataIndex: 'receiverName', width: 100 },
   { title: '手机', dataIndex: 'receiverPhone', width: 130 },
-  { title: '省', dataIndex: 'province', width: 90 },
-  { title: '市', dataIndex: 'city', width: 90 },
-  { title: '区', dataIndex: 'district', width: 90 },
+  { title: '省/自治区', dataIndex: 'province', width: 110 },
+  { title: '市/州/盟', dataIndex: 'city', width: 110 },
+  { title: '区/县/旗', dataIndex: 'district', width: 110 },
   { title: '详细地址', dataIndex: 'detail', width: 240 },
   {
     title: '默认',
@@ -101,10 +101,10 @@ export const formSchema: FormSchema[] = [
   { field: 'receiverPhone', label: '手机号', component: 'Input', required: true },
   {
     field: 'pca',
-    label: '省市区',
+    label: '省市区县旗',
     component: 'JAreaSelect',
     required: true,
-    helpMessage: '与 App 下拉列表使用同一套行政区划，保存为中文省/市/区',
+    helpMessage: '与 App 同一套行政区划：省/自治区、市/州/盟、区/县/旗',
   },
   { field: 'detail', label: '详细地址', component: 'Input', required: true },
   {

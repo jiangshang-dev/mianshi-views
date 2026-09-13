@@ -5,6 +5,7 @@
         <a-button type="primary" preIcon="ant-design:plus-outlined" @click="handleAdd">新增</a-button>
         <a-button type="primary" preIcon="ant-design:export-outlined" @click="onExportXls">导出</a-button>
         <j-upload-button type="primary" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>
+        <a-button :loading="syncing" preIcon="ant-design:cloud-sync-outlined" @click="handleSyncEs">同步ES</a-button>
         <a-dropdown v-if="selectedRowKeys.length > 0">
           <template #overlay>
             <a-menu>
@@ -28,13 +29,17 @@
   </div>
 </template>
 <script lang="ts" name="mianshi-question" setup>
+  import { ref } from 'vue';
   import { BasicTable, TableAction } from '/@/components/Table';
   import { useModal } from '/@/components/Modal';
-  import { list, deleteOne, batchDelete, getExportUrl, getImportUrl } from './question.api';
+  import { useMessage } from '/@/hooks/web/useMessage';
+  import { list, deleteOne, batchDelete, getExportUrl, getImportUrl, syncEs } from './question.api';
   import { columns, searchFormSchema } from './question.data';
   import EditModal from './QuestionModal.vue';
   import { useListPage } from '/@/hooks/system/useListPage';
 
+  const { createMessage } = useMessage();
+  const syncing = ref(false);
   const [registerModal, { openModal }] = useModal();
   const { onExportXls, onImportXls, tableContext } = useListPage({
     designScope: 'mianshi-question',
@@ -72,6 +77,19 @@
 
   async function handleDelete(record) {
     await deleteOne({ id: record.id }, reload);
+  }
+
+  async function handleSyncEs() {
+    if (syncing.value) {
+      return;
+    }
+    syncing.value = true;
+    try {
+      const msg = await syncEs();
+      createMessage.success(typeof msg === 'string' ? msg : '题库已提交同步 ES');
+    } finally {
+      syncing.value = false;
+    }
   }
 
   async function batchHandleDelete() {

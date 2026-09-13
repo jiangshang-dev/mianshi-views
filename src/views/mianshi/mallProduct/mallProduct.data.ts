@@ -1,11 +1,19 @@
 import { BasicColumn, FormSchema } from '/@/components/Table';
 import { render } from '/@/utils/common/renderUtils';
+import { listAll as listMallCategories } from '../mallCategory/mallCategory.api';
 
 const YUAN_INPUT = {
   min: 0,
   precision: 2,
   step: 1,
   addonAfter: '元',
+};
+
+const categorySelect = {
+  api: listMallCategories,
+  labelField: 'name',
+  valueField: 'id',
+  immediate: true,
 };
 
 export const GOODS_TYPES = [
@@ -49,6 +57,7 @@ export const columns: BasicColumn[] = [
     customRender: ({ text }) => render.renderImage({ text }),
   },
   { title: '名称', dataIndex: 'name', width: 160 },
+  { title: '分类', dataIndex: 'categoryName', width: 100 },
   { title: '卖点', dataIndex: 'subtitle', width: 180 },
   {
     title: '形态',
@@ -121,6 +130,13 @@ export const columns: BasicColumn[] = [
 export const searchFormSchema: FormSchema[] = [
   { field: 'name', label: '名称', component: 'Input', colProps: { span: 6 } },
   {
+    field: 'categoryId',
+    label: '分类',
+    component: 'ApiSelect',
+    colProps: { span: 6 },
+    componentProps: categorySelect,
+  },
+  {
     field: 'goodsType',
     label: '形态',
     component: 'Select',
@@ -140,6 +156,14 @@ export const formSchema: FormSchema[] = [
   { label: '主键', field: 'id', component: 'Input', show: false },
   { field: 'name', label: '名称', component: 'Input', required: true },
   { field: 'subtitle', label: '卖点', component: 'Input' },
+  {
+    field: 'categoryId',
+    label: '分类',
+    component: 'ApiSelect',
+    required: true,
+    componentProps: categorySelect,
+    helpMessage: 'App / PC 积分商城按此分类筛选',
+  },
   {
     field: 'coverUrl',
     label: '封面图',

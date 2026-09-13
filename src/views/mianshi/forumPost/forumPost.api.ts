@@ -8,6 +8,7 @@ enum Api {
   get = '/mianshi/forumPost/queryById',
   delete = '/mianshi/forumPost/delete',
   deleteBatch = '/mianshi/forumPost/deleteBatch',
+  syncEs = '/mianshi/forumPost/syncEs',
 }
 
 export const list = (params) => defHttp.get({ url: Api.list, params });
@@ -15,6 +16,7 @@ export const saveOrUpdate = (params) => defHttp.post({ url: Api.edit, params });
 export const toggleFeatured = (id: string, featured: number) =>
   defHttp.post({ url: Api.toggleFeatured, params: { id, featured } }, { joinParamsToUrl: true });
 export const queryById = (params) => defHttp.get({ url: Api.get, params });
+export const syncEs = () => defHttp.post({ url: Api.syncEs });
 export const deleteOne = (params, handleSuccess) =>
   defHttp.delete({ url: Api.delete, data: params }, { joinParamsToUrl: true }).then(() => handleSuccess());
 export const batchDelete = (params, handleSuccess) => {

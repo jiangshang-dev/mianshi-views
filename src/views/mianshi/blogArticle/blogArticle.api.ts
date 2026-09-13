@@ -9,6 +9,7 @@ enum Api {
   delete = '/mianshi/blogArticle/delete',
   deleteBatch = '/mianshi/blogArticle/deleteBatch',
   toggleRecommend = '/mianshi/blogArticle/toggleRecommend',
+  syncEs = '/mianshi/blogArticle/syncEs',
 }
 
 export const list = (params) => defHttp.get({ url: Api.list, params });
@@ -16,6 +17,7 @@ export const saveOrUpdate = (params, isUpdate) => defHttp.post({ url: isUpdate ?
 export const toggleRecommend = (id, recommend) =>
   defHttp.post({ url: Api.toggleRecommend, params: { id, recommend } }, { joinParamsToUrl: true });
 export const queryById = (params) => defHttp.get({ url: Api.get, params });
+export const syncEs = () => defHttp.post({ url: Api.syncEs });
 export const deleteOne = (params, handleSuccess) =>
   defHttp.delete({ url: Api.delete, data: params }, { joinParamsToUrl: true }).then(() => handleSuccess());
 export const batchDelete = (params, handleSuccess) => {

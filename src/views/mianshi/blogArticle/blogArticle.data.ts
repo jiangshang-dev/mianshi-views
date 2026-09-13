@@ -24,6 +24,7 @@ export const columns: BasicColumn[] = [
   { title: '标题', dataIndex: 'title', width: 240 },
   { title: '分类', dataIndex: 'categoryName', width: 100 },
   { title: '作者', dataIndex: 'authorName', width: 100 },
+  { title: '投稿用户', dataIndex: 'authorUserId', width: 110 },
   { title: '阅读', dataIndex: 'viewCount', width: 70 },
   { title: '点赞', dataIndex: 'likeCount', width: 70 },
   { title: '评论', dataIndex: 'commentCount', width: 70 },
@@ -55,16 +56,33 @@ export const columns: BasicColumn[] = [
     align: 'center',
     customRender: ({ text }) => (text === 1 || text === '1' ? '是' : '否'),
   },
-  {
-    title: '状态',
-    dataIndex: 'status',
-    width: 80,
-    customRender: ({ text }) => (text === 1 || text === '1' ? '上架' : '下架'),
-  },
+    {
+        title: '状态',
+        dataIndex: 'status',
+        width: 90,
+        customRender: ({ text }) => {
+          if (text === 1 || text === '1') return '已上架';
+          if (text === 2 || text === '2') return '已驳回';
+          return '待审核';
+        },
+      },
 ];
 
 export const searchFormSchema: FormSchema[] = [
   { field: 'title', label: '标题', component: 'Input', colProps: { span: 6 } },
+  {
+    field: 'status',
+    label: '状态',
+    component: 'Select',
+    colProps: { span: 6 },
+    componentProps: {
+      options: [
+        { label: '待审核/下架', value: 0 },
+        { label: '已上架', value: 1 },
+        { label: '已驳回', value: 2 },
+      ],
+    },
+  },
   {
     field: 'categoryId',
     label: '分类',
@@ -131,7 +149,14 @@ export const formSchema: FormSchema[] = [
     label: '状态',
     component: 'Select',
     defaultValue: 1,
-    componentProps: { options: [{ label: '上架', value: 1 }, { label: '下架', value: 0 }] },
+    componentProps: {
+      options: [
+        { label: '待审核/下架', value: 0 },
+        { label: '已上架', value: 1 },
+        { label: '已驳回', value: 2 },
+      ],
+    },
   },
+  { field: 'rejectReason', label: '驳回原因', component: 'Input' },
   { field: 'remark', label: '备注', component: 'Input' },
 ];

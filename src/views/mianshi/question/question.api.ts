@@ -32,12 +32,14 @@ enum Api {
   deleteBatch = '/mianshi/question/deleteBatch',
   importExcel = '/mianshi/question/importExcel',
   exportXls = '/mianshi/question/exportXls',
+  syncEs = '/mianshi/question/syncEs',
 }
 
 export const getExportUrl = Api.exportXls;
 export const getImportUrl = Api.importExcel;
 
 export const list = (params) => defHttp.get({ url: Api.list, params });
+export const syncEs = () => defHttp.post({ url: Api.syncEs });
 
 export const saveOrUpdate = (params, isUpdate) => {
   return defHttp.post({ url: isUpdate ? Api.edit : Api.save, params });

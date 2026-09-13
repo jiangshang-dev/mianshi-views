@@ -3,6 +3,7 @@
     <BasicTable @register="registerTable" :rowSelection="rowSelection">
       <template #tableTitle>
         <a-button type="primary" preIcon="ant-design:plus-outlined" @click="handleAdd">新增</a-button>
+        <a-button :loading="syncing" preIcon="ant-design:cloud-sync-outlined" @click="handleSyncEs">同步ES</a-button>
         <a-dropdown v-if="selectedRowKeys.length > 0">
           <template #overlay>
             <a-menu>
@@ -27,14 +28,18 @@
   </div>
 </template>
 <script lang="ts" name="mianshi-blogArticle" setup>
+  import { ref } from 'vue';
   import { BasicTable, TableAction } from '/@/components/Table';
   import { useModal } from '/@/components/Modal';
-  import { list, deleteOne, batchDelete } from './blogArticle.api';
+  import { useMessage } from '/@/hooks/web/useMessage';
+  import { list, deleteOne, batchDelete, syncEs } from './blogArticle.api';
   import { columns, searchFormSchema } from './blogArticle.data';
   import EditModal from './BlogArticleModal.vue';
   import CommentsModal from '../blogComment/BlogCommentCommentsModal.vue';
   import { useListPage } from '/@/hooks/system/useListPage';
 
+  const { createMessage } = useMessage();
+  const syncing = ref(false);
   const [registerModal, { openModal }] = useModal();
   const [registerCommentModal, { openModal: openCommentModal }] = useModal();
   const { tableContext } = useListPage({
@@ -59,6 +64,18 @@
   }
   function handleAdd() {
     openModal(true, { isUpdate: false });
+  }
+  async function handleSyncEs() {
+    if (syncing.value) {
+      return;
+    }
+    syncing.value = true;
+    try {
+      const msg = await syncEs();
+      createMessage.success(typeof msg === 'string' ? msg : '专栏已提交同步 ES');
+    } finally {
+      syncing.value = false;
+    }
   }
   async function batchHandleDelete() {
     await batchDelete({ ids: selectedRowKeys.value }, () => {
