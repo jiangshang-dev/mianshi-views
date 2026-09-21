@@ -51,7 +51,7 @@
         </a-row>
         <a-form-item label="正文">
           <div class="edit-grid">
-            <MdEditor v-model="form.contentMd" language="zh-CN" :preview="false" :toolbars="toolbars" style="height: 420px" />
+            <MdEditor v-model="form.contentMd" language="zh-CN" :preview="false" :toolbars="toolbars" style="height: 920px" />
             <div class="phone" v-html="previewHtml"></div>
           </div>
         </a-form-item>

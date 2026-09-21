@@ -51,7 +51,21 @@
       </a-form>
     </a-card>
     <a-card title="公众号效果">
-      <div class="phone" v-html="previewHtml"></div>
+      <div class="device">
+        <div class="device-screen">
+          <div class="device-status">
+            <span>9:41</span>
+            <span class="device-signals" aria-hidden="true">
+              <svg viewBox="0 0 18 12" width="17" height="12"><rect x="0" y="7" width="3" height="5" rx="0.5" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="0.5" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="0.5" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="0.5" fill="currentColor"/></svg>
+              <svg viewBox="0 0 16 12" width="16" height="12"><path d="M8 9.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM3.2 7.1a6.8 6.8 0 0 1 9.6 0l-1.2 1.2a5 5 0 0 0-7.2 0L3.2 7.1zm-2.3-2.3a10 10 0 0 1 14.2 0L13.9 6a8.2 8.2 0 0 0-11.8 0L.9 4.8z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 25 12" width="24" height="12"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="16" height="8" rx="1.2" fill="currentColor"/><path d="M23 4.2v3.6c.8-.3 1.2-1 1.2-1.8s-.4-1.5-1.2-1.8z" fill="currentColor"/></svg>
+            </span>
+          </div>
+          <div class="island"></div>
+          <div class="phone" v-html="previewHtml"></div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
     </a-card>
 
     <a-modal v-model:open="templateOpen" title="引用模板" width="820px" :footer="null">
@@ -283,7 +297,112 @@
   .wx-editor { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
   .cover { display: block; width: 160px; height: 90px; object-fit: cover; margin-top: 8px; border-radius: 8px; }
   .hint { margin-bottom: 8px; color: #6f675e; font-size: 13px; }
-  .phone { width: 320px; max-width: 100%; min-height: 420px; margin: 0 auto; padding: 16px; background: #fff; border: 1px solid #efe8dc; border-radius: 24px; }
+  .device {
+    position: relative;
+    width: 360px;
+    max-width: 100%;
+    margin: 4px auto 8px;
+    padding: 12px;
+    border-radius: 56px;
+    background:
+      linear-gradient(145deg, #8d8d92 0%, #3a3a3c 18%, #1c1c1e 46%, #4a4a4e 78%, #1a1a1c 100%);
+    box-shadow:
+      0 28px 50px rgba(28, 28, 30, 0.28),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+      inset 0 0 0 3px #111;
+  }
+  .device::before,
+  .device::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: #2a2a2c;
+  }
+  .device::before {
+    left: -1px;
+    top: 118px;
+    height: 28px;
+    box-shadow: 0 48px 0 #2a2a2c, 0 86px 0 #2a2a2c, 0 124px 0 #2a2a2c;
+  }
+  .device::after {
+    right: -1px;
+    top: 168px;
+    height: 78px;
+  }
+  .device-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 740px;
+    overflow: hidden;
+    border-radius: 44px;
+    background: #fff;
+  }
+  .device-status {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 54px;
+    padding: 14px 22px 0 26px;
+    color: #111;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .device-signals {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+  }
+  .island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    z-index: 2;
+    width: 112px;
+    height: 34px;
+    border-radius: 20px;
+    background: #000;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .island::after {
+    content: '';
+    position: absolute;
+    top: 11px;
+    right: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4a4a58, #05050a 62%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+  .phone {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 16px 12px;
+    overflow: auto;
+    background: #fff;
+  }
+  .phone :deep(img) { max-width: 100%; height: auto; }
+  .home-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    background: #fff;
+  }
+  .home-bar::after {
+    content: '';
+    width: 128px;
+    height: 5px;
+    border-radius: 4px;
+    background: #111;
+  }
   .style-trigger { font-size: 13px; padding: 0 4px; }
   .style-menu { min-width: 140px; max-height: 320px; overflow: auto; padding: 6px; background: #fff; border: 1px solid #eee; border-radius: 8px; }
   .style-item { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
@@ -297,6 +416,7 @@
   .tpl-digest { color: #8c8378; font-size: 12px; line-height: 1.5; }
   @media (max-width: 960px) {
     .wx-editor { grid-template-columns: 1fr; }
+    .device-screen { height: 640px; }
     .tpl-grid { grid-template-columns: 1fr; }
   }
 </style>
