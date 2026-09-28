@@ -54,6 +54,19 @@
     </div>
     <div class="flex items-center justify-between !mt-4 pt-4" style="border-top: 1px solid #f0f0f0">
       <div class="pr-4">
+        <div class="text-lg">首页 AI 辅助面试</div>
+        <div class="text-secondary mt-1">打开后首页宫格显示「AI辅助面试」：听真人面试官，给候选人答法。与底部模拟面试不是同一个功能</div>
+      </div>
+      <a-switch
+        :checked="listenAiEnabled"
+        :loading="saving"
+        checked-children="开"
+        un-checked-children="关"
+        @change="(v) => onChange('listenAi', !!v)"
+      />
+    </div>
+    <div class="flex items-center justify-between !mt-4 pt-4" style="border-top: 1px solid #f0f0f0">
+      <div class="pr-4">
         <div class="text-lg">底部专栏</div>
         <div class="text-secondary mt-1">打开后底部显示专栏 Tab；关闭则 App 彻底隐藏专栏入口与相关页</div>
       </div>
@@ -90,13 +103,14 @@
     loading: Boolean,
   });
 
-  type FeatureKey = 'member' | 'comment' | 'questionAi' | 'interviewAi' | 'blog' | 'forum';
+  type FeatureKey = 'member' | 'comment' | 'questionAi' | 'interviewAi' | 'listenAi' | 'blog' | 'forum';
 
   const { createMessage } = useMessage();
   const memberEnabled = ref(true);
   const commentEnabled = ref(true);
   const questionAiEnabled = ref(true);
   const interviewAiEnabled = ref(true);
+  const listenAiEnabled = ref(true);
   const blogEnabled = ref(true);
   const forumEnabled = ref(true);
   const saving = ref(false);
@@ -106,6 +120,7 @@
     commentEnabled?: boolean;
     questionAiEnabled?: boolean;
     interviewAiEnabled?: boolean;
+    listenAiEnabled?: boolean;
     blogEnabled?: boolean;
     forumEnabled?: boolean;
   }) {
@@ -113,6 +128,7 @@
     commentEnabled.value = data?.commentEnabled !== false;
     questionAiEnabled.value = data?.questionAiEnabled !== false;
     interviewAiEnabled.value = data?.interviewAiEnabled !== false;
+    listenAiEnabled.value = data?.listenAiEnabled !== false;
     blogEnabled.value = data?.blogEnabled !== false;
     forumEnabled.value = data?.forumEnabled !== false;
   }
@@ -123,6 +139,7 @@
       commentEnabled: commentEnabled.value,
       questionAiEnabled: questionAiEnabled.value,
       interviewAiEnabled: interviewAiEnabled.value,
+      listenAiEnabled: listenAiEnabled.value,
       blogEnabled: blogEnabled.value,
       forumEnabled: forumEnabled.value,
     };
@@ -142,6 +159,7 @@
     if (key === 'comment') commentEnabled.value = checked;
     if (key === 'questionAi') questionAiEnabled.value = checked;
     if (key === 'interviewAi') interviewAiEnabled.value = checked;
+    if (key === 'listenAi') listenAiEnabled.value = checked;
     if (key === 'blog') blogEnabled.value = checked;
     if (key === 'forum') forumEnabled.value = checked;
     saving.value = true;
@@ -152,6 +170,7 @@
         comment: 'App 评论区',
         questionAi: '题目详情 AI',
         interviewAi: '底部 AI 面试',
+        listenAi: '首页 AI 辅助面试',
         blog: '底部专栏',
         forum: '底部广场',
       };
@@ -164,7 +183,9 @@
               ? questionAiEnabled.value
               : key === 'interviewAi'
                 ? interviewAiEnabled.value
-                : key === 'blog'
+                : key === 'listenAi'
+                  ? listenAiEnabled.value
+                  : key === 'blog'
                   ? blogEnabled.value
                   : forumEnabled.value;
       createMessage.success(on ? `已开启${labels[key]}` : `已关闭${labels[key]}`);
@@ -173,6 +194,7 @@
       commentEnabled.value = prev.commentEnabled;
       questionAiEnabled.value = prev.questionAiEnabled;
       interviewAiEnabled.value = prev.interviewAiEnabled;
+      listenAiEnabled.value = prev.listenAiEnabled;
       blogEnabled.value = prev.blogEnabled;
       forumEnabled.value = prev.forumEnabled;
       createMessage.error('开关更新失败');

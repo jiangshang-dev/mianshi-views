@@ -28,6 +28,7 @@ export const formSchema: FormSchema[] = [
       options: [
         { label: '题目 AI', value: 'question_ai' },
         { label: '面试 AI', value: 'interview_ai' },
+        { label: 'AI辅助面试', value: 'listen_ai' },
       ],
     },
   },

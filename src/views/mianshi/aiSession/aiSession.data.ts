@@ -24,6 +24,9 @@ export const columns: BasicColumn[] = [
       if (text === 'interview') {
         return '模拟面试';
       }
+      if (text === 'listen') {
+        return 'AI辅助面试';
+      }
       return record.questionTitle || 'AI问答';
     },
   },
@@ -65,6 +68,7 @@ export const searchFormSchema: FormSchema[] = [
       options: [
         { label: 'AI问答', value: 'chat' },
         { label: 'AI面试', value: 'interview' },
+        { label: 'AI辅助面试', value: 'listen' },
       ],
     },
   },
