@@ -8,7 +8,7 @@
 
 码上 Offer 的运营后台。用来维护题库、用户、AI 面试记录、会员订单、商城和社区内容。界面基于 JeecgBoot Vue3，业务页面集中在 `src/views/mianshi`。
 
-它不包含鸿蒙页面，也不包含接口实现。客户端看 [mianshi](https://github.com/jiangshang-dev/mianshi)，接口看 [mianshi-boot](https://github.com/jiangshang-dev/mianshi-boot)。
+它不包含学习者看到的页面，也不包含接口实现。鸿蒙端看 [mianshi](https://github.com/jiangshang-dev/mianshi)，PC 站看 [mianshi-pc-views](https://github.com/jiangshang-dev/mianshi-pc-views)，接口看 [mianshi-boot](https://github.com/jiangshang-dev/mianshi-boot)。
 
 ## 使用约定
 
@@ -18,11 +18,14 @@
 2. Star 完成后再执行 `git clone`。
 3. 不准备 Star 的，请不要克隆本仓库。
 
+四端分开维护。要用哪一端，就先给哪一端 Star。
+
 | 端 | 仓库 | 什么时候 Star |
 | --- | --- | --- |
 | 管理后台（本仓库） | [jiangshang-dev/mianshi-views](https://github.com/jiangshang-dev/mianshi-views) | 阅读或启动后台之前 |
 | 服务端 | [jiangshang-dev/mianshi-boot](https://github.com/jiangshang-dev/mianshi-boot) | 联调接口之前 |
-| 鸿蒙 App | [jiangshang-dev/mianshi](https://github.com/jiangshang-dev/mianshi) | 对照客户端页面之前 |
+| 鸿蒙 App | [jiangshang-dev/mianshi](https://github.com/jiangshang-dev/mianshi) | 对照手机端之前 |
+| PC 网站 | [jiangshang-dev/mianshi-pc-views](https://github.com/jiangshang-dev/mianshi-pc-views) | 对照 PC 站之前 |
 
 只克隆后台、不启动服务端，页面可以打开，业务数据不会出来。
 
@@ -131,15 +134,16 @@ src
 
 新增一个后台功能时，页面放在 `src/views/mianshi/<业务名>/`，同级放 `index.vue`、`*.api.ts`、`*.data.ts`。菜单和按钮权限在服务端维护，前端不写死路由表。
 
-## 和另外两端的边界
+## 和另外三端的边界
 
 | 事项 | 放在哪里 |
 | --- | --- |
-| 鸿蒙页面、ArkTS、本地题库资源 | [mianshi](https://github.com/jiangshang-dev/mianshi) |
+| 鸿蒙页面、ArkTS、听题与语音 | [mianshi](https://github.com/jiangshang-dev/mianshi) |
+| PC 页面、浏览器 SEO、PC 支付跳转 | [mianshi-pc-views](https://github.com/jiangshang-dev/mianshi-pc-views) |
 | 接口、表结构、AI 编排、支付回调 | [mianshi-boot](https://github.com/jiangshang-dev/mianshi-boot) |
 | 运营页面、表格、表单、菜单渲染 | 本仓库 |
 
-改字段时三处一起改：服务端实体、本仓库的 `*.data.ts`、鸿蒙端对应模型。只改页面不会让 App 出现新字段。
+鸿蒙和 PC 共用 `co_app_user`。后台 `admin` 不能登录那两端。改学习者能看到的字段时，服务端实体、鸿蒙模型、PC 的 `src/types`、本仓库的 `*.data.ts` 一起改。只改后台表格，App 和 PC 不会出现新字段。
 
 ## 本地排错
 
